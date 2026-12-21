@@ -7,6 +7,7 @@
 size = Vector2(40, 40)
 
 [node name="Player" type="CharacterBody2D" unique_id=1852652251]
+z_index = 1
 script = ExtResource("1_b0kkn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=711391135]

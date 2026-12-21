@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dwu48yxcdb47o"]
+
+[ext_resource type="Texture2D" uid="uid://56tqaary1wbd" path="res://icon.svg" id="1_31hf0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_53guk"]
+size = Vector2(64, 160)
+
+[node name="ClimbableWall" type="Area2D" unique_id=907482000 groups=["ClimbableWall"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=998051175]
+position = Vector2(0, 7.6293945e-06)
+scale = Vector2(0.5, 1.2656249)
+texture = ExtResource("1_31hf0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1515583424]
+shape = SubResource("RectangleShape2D_53guk")
