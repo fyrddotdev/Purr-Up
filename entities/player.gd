@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 # Player stats
-var SPEED_WALK: float = 200.0
+var SPEED_WALK: float = 250.0
 var SPEED_CLIMB: float = 100.0
 const JUMP_VELOCITY: float = -400.0
 const CLIMB_VELOCITY: float = -200.0
@@ -16,6 +16,7 @@ var climbable_walls_arr: Array
 
 # Nodes
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var spawn_platform: Marker2D = $Marker2D
 
 func _ready() -> void:
 	# Connect all climbable walls detected in the scene
@@ -28,6 +29,9 @@ func _ready() -> void:
 	is_climbing = false
 
 func _physics_process(delta: float) -> void:
+	# Signal
+	GameManager.get_platform_spawn_marker.emit(spawn_platform)
+	
 	# Reset coyote timer here
 	if is_on_floor() && curr_coyote_ms < 350.0:
 		curr_coyote_ms = 250.0;
@@ -71,12 +75,11 @@ func _physics_process(delta: float) -> void:
 		
 	move_and_slide()
 	
-	# Direction sprite handler
-	if direction < 0:
+	# Sprite facing handler
+	if Input.is_action_just_pressed("move_left"):
 		sprite.flip_h = true
-	else:
+	elif Input.is_action_just_pressed("move_right"):
 		sprite.flip_h = false
-		
 
 func _on_player_enter_climbable_walls(body: Node2D) -> void:
 	if body != self:

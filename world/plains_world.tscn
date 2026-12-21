@@ -21,13 +21,22 @@ texture = ExtResource("1_ua1sw")
 shape = SubResource("RectangleShape2D_gddcg")
 
 [node name="Player" parent="." unique_id=1852652251 instance=ExtResource("2_34qhx")]
-position = Vector2(96, 128)
+position = Vector2(320, 296)
 
 [node name="FlatPlatform" parent="." unique_id=770621303 instance=ExtResource("3_gio0d")]
-position = Vector2(248, 224)
+position = Vector2(192, 200)
+
+[node name="FlatPlatform4" parent="." unique_id=1353683070 instance=ExtResource("3_gio0d")]
+position = Vector2(96, 72)
+
+[node name="FlatPlatform5" parent="." unique_id=747415306 instance=ExtResource("3_gio0d")]
+position = Vector2(544, 72)
+
+[node name="FlatPlatform6" parent="." unique_id=2007224718 instance=ExtResource("3_gio0d")]
+position = Vector2(320, 8)
 
 [node name="FlatPlatform2" parent="." unique_id=999667751 instance=ExtResource("3_gio0d")]
-position = Vector2(408, 160)
+position = Vector2(448, 200)
 
 [node name="FlatPlatform3" parent="." unique_id=389257377 instance=ExtResource("3_gio0d")]
-position = Vector2(536, 112)
+position = Vector2(320, 136)
