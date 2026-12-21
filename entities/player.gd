@@ -6,7 +6,7 @@ var SPEED_CLIMB: float = 100.0
 const JUMP_VELOCITY: float = -400.0
 const CLIMB_VELOCITY: float = -200.0
 var curr_coyote_ms: float
-var jump_remaining: int = 1
+var jump_remaining: int = 2
 
 # Player State
 var is_climbing: bool = false
