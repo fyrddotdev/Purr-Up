@@ -1,11 +1,10 @@
 extends CharacterBody2D
 
 # Player stats
-var SPEED_WALK: float = 250.0
-var SPEED_CLIMB: float = 100.0
+const SPEED_WALK: float = 250.0
+const SPEED_CLIMB: float = 100.0
 const JUMP_VELOCITY: float = -400.0
 const CLIMB_VELOCITY: float = -200.0
-var curr_coyote_ms: float
 var jump_remaining: int = 2
 
 # Player State
@@ -32,28 +31,19 @@ func _physics_process(delta: float) -> void:
 	# Signal
 	GameManager.get_platform_spawn_marker.emit(spawn_platform)
 	
-	# Reset coyote timer here
-	if is_on_floor() && curr_coyote_ms < 350.0:
-		curr_coyote_ms = 250.0;
-	
 	if not is_on_floor():
-		
 		# Add the gravity.
 		if not is_climbing:
 			velocity += get_gravity() * delta
-		
-		# Subtract the coyote timer if is not on floor
-		if curr_coyote_ms > 0:
-			curr_coyote_ms -= delta * 1000.0
 	else:
-		jump_remaining = 1;
+		jump_remaining = 2
 	
 	# Handle jump.
 	if not is_climbing:
-		if Input.is_action_just_pressed("move_jump") and jump_remaining > 0:
-			jump_remaining -= 1;
-			if curr_coyote_ms > 0:
+		if Input.is_action_just_pressed("move_jump"):
+			if jump_remaining > 0:
 				velocity.y = JUMP_VELOCITY
+				jump_remaining -= 1
 	else:
 		if Input.is_action_pressed("move_jump"):
 			velocity.y = CLIMB_VELOCITY
@@ -76,9 +66,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	# Sprite facing handler
-	if Input.is_action_just_pressed("move_left"):
+	if Input.is_action_pressed("move_left"):
 		sprite.flip_h = true
-	elif Input.is_action_just_pressed("move_right"):
+	elif Input.is_action_pressed("move_right"):
 		sprite.flip_h = false
 
 func _on_player_enter_climbable_walls(body: Node2D) -> void:
