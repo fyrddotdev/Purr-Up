@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Cat Stealth Game"
-run/main_scene="uid://djln6top2r613"
+config/name="Purr Up!"
+run/main_scene="uid://b2apbiytrmd8g"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -146,6 +146,7 @@ common/physics_interpolation=true
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

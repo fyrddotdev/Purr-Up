@@ -14,6 +14,9 @@ var is_climbing: bool = false
 # Other Variables related to player
 var climbable_walls_arr: Array
 
+# Nodes
+@onready var sprite: Sprite2D = $Sprite2D
+
 func _ready() -> void:
 	# Connect all climbable walls detected in the scene
 	climbable_walls_arr = get_tree().get_nodes_in_group("ClimbableWall")
@@ -40,7 +43,7 @@ func _physics_process(delta: float) -> void:
 			curr_coyote_ms -= delta * 1000.0
 	else:
 		jump_remaining = 1;
-	print(velocity)
+	
 	# Handle jump.
 	if not is_climbing:
 		if Input.is_action_just_pressed("move_jump") and jump_remaining > 0:
@@ -67,6 +70,13 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED_WALK)
 		
 	move_and_slide()
+	
+	# Direction sprite handler
+	if direction < 0:
+		sprite.flip_h = true
+	else:
+		sprite.flip_h = false
+		
 
 func _on_player_enter_climbable_walls(body: Node2D) -> void:
 	if body != self:
