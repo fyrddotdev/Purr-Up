@@ -1,9 +1,15 @@
 extends CharacterBody2D
 
+# Enum state
+enum collision_mode {
+	WALK,
+	IDLE
+}
+
 # Player stats
-const SPEED_WALK: float = 225.0
+const SPEED_WALK: float = 230.0
 const SPEED_CLIMB: float = 100.0
-const JUMP_VELOCITY: float = -400.0
+const JUMP_VELOCITY: float = -430.0
 const CLIMB_VELOCITY: float = -200.0
 var jump_remaining: int = 2
 
@@ -15,7 +21,9 @@ var climbable_walls_arr: Array
 
 # Nodes
 @onready var as2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var spawn_platform: Marker2D = $Marker2D
+@onready var spawn_point: Marker2D = $Marker2D
+@onready var collision_idle: CollisionShape2D = $CollisionIdle
+@onready var collision_walk: CollisionShape2D = $CollisionWalk
 
 func _ready() -> void:
 	# Connect all climbable walls detected in the scene
@@ -26,10 +34,14 @@ func _ready() -> void:
 
 	# Prevent the is_climbing state that return to true in the first time scene
 	is_climbing = false
+	
+	# Set default collision mode
+	switch_collision_mode(collision_mode.IDLE)
 
 func _physics_process(delta: float) -> void:
 	# Signal
-	GameManager.get_platform_spawn_marker.emit(spawn_platform)
+	GameManager.get_spawn_marker.emit(GameManager.for_marker_type.PLATFORM, spawn_point)
+	GameManager.get_spawn_marker.emit(GameManager.for_marker_type.WALL, spawn_point)
 	
 	if not is_on_floor():
 		# Add the gravity.
@@ -65,16 +77,29 @@ func _physics_process(delta: float) -> void:
 		
 	move_and_slide()
 	
-	# Sprite animation facing handler
+	# Sprite animation, collision, and sprite facing handler
 	if direction:
 		as2d.play("walk")
+		switch_collision_mode(collision_mode.WALK)
 	else:
 		as2d.play("idle")
+		switch_collision_mode(collision_mode.IDLE)
 	
 	if Input.is_action_pressed("move_left"):
 		as2d.flip_h = true
+		collision_idle.position.x = -8
 	elif Input.is_action_pressed("move_right"):
 		as2d.flip_h = false
+		collision_idle.position.x = 8
+
+func switch_collision_mode(mode: collision_mode) -> void:
+	match mode:
+		collision_mode.WALK:
+			collision_idle.disabled = true
+			collision_walk.disabled = false
+		collision_mode.IDLE:
+			collision_idle.disabled = false
+			collision_walk.disabled = true
 
 func _on_player_enter_climbable_walls(body: Node2D) -> void:
 	if body != self:

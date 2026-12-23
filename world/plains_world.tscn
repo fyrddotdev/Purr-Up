@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bx7w74n5o133g" path="res://entities/player.tscn" id="2_34qhx"]
 [ext_resource type="PackedScene" uid="uid://cn50o5caogqht" path="res://world/floors/FlatPlatform.tscn" id="3_gio0d"]
+[ext_resource type="PackedScene" uid="uid://7434qrkajcnm" path="res://world/walls/walls.tscn" id="3_yh54c"]
 [ext_resource type="Texture2D" uid="uid://xjkkp36eeu1f" path="res://assets/world/flat_grass.png" id="4_gio0d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yh54c"]
@@ -30,6 +31,9 @@ position = Vector2(448, 200)
 [node name="FlatPlatform3" parent="." unique_id=389257377 instance=ExtResource("3_gio0d")]
 position = Vector2(320, 136)
 
+[node name="Walls" parent="." unique_id=602646857 instance=ExtResource("3_yh54c")]
+position = Vector2(320, 0)
+
 [node name="Ground" type="StaticBody2D" parent="." unique_id=776136987]
 z_index = 2
 position = Vector2(320, 420)
@@ -41,8 +45,10 @@ scale = Vector2(0.9999998, 0.9999998)
 texture = ExtResource("4_gio0d")
 region_enabled = true
 region_rect = Rect2(0, 0, 288, 64)
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1310745868]
 position = Vector2(-0.19998169, 0.7999878)
 scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_yh54c")
+metadata/_edit_lock_ = true
