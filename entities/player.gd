@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 # Player stats
-const SPEED_WALK: float = 250.0
+const SPEED_WALK: float = 225.0
 const SPEED_CLIMB: float = 100.0
 const JUMP_VELOCITY: float = -400.0
 const CLIMB_VELOCITY: float = -200.0
@@ -14,7 +14,7 @@ var is_climbing: bool = false
 var climbable_walls_arr: Array
 
 # Nodes
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var as2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var spawn_platform: Marker2D = $Marker2D
 
 func _ready() -> void:
@@ -65,11 +65,16 @@ func _physics_process(delta: float) -> void:
 		
 	move_and_slide()
 	
-	# Sprite facing handler
+	# Sprite animation facing handler
+	if direction:
+		as2d.play("walk")
+	else:
+		as2d.play("idle")
+	
 	if Input.is_action_pressed("move_left"):
-		sprite.flip_h = true
+		as2d.flip_h = true
 	elif Input.is_action_pressed("move_right"):
-		sprite.flip_h = false
+		as2d.flip_h = false
 
 func _on_player_enter_climbable_walls(body: Node2D) -> void:
 	if body != self:
