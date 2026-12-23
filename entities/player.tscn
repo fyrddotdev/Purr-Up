@@ -116,22 +116,23 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tbnp1"]
-size = Vector2(22, 32)
+size = Vector2(14.34375, 23.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e4p34"]
-size = Vector2(42, 32)
+size = Vector2(28, 16)
 
 [node name="Player" type="CharacterBody2D" unique_id=1852652251]
 z_index = 1
+scale = Vector2(2, 2)
 script = ExtResource("1_b0kkn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1291744691]
-scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_b0kkn")
 animation = &"idle"
+frame_progress = 0.2400856
 
 [node name="CollisionIdle" type="CollisionShape2D" parent="." unique_id=711391135]
-position = Vector2(8, 8)
+position = Vector2(5, 4)
 shape = SubResource("RectangleShape2D_tbnp1")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=261690802]
@@ -143,15 +144,16 @@ limit_smoothed = true
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 drag_vertical_enabled = true
-drag_vertical_offset = 0.5
-drag_top_margin = 0.25
-drag_bottom_margin = 0.5
+drag_vertical_offset = -1.0
+drag_top_margin = 0.0
+drag_bottom_margin = 0.6
 editor_draw_limits = true
 editor_draw_drag_margin = true
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1884799679]
-position = Vector2(0, -288)
+position = Vector2(0, -144)
 
 [node name="CollisionWalk" type="CollisionShape2D" parent="." unique_id=1461540831]
+visible = false
 position = Vector2(0, 8)
 shape = SubResource("RectangleShape2D_e4p34")

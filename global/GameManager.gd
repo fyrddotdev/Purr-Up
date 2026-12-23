@@ -36,6 +36,8 @@ func spawn_walls() -> void:
 		640.0 / 2.0,
 		next_wall_spawn_pos)
 	add_child(walls)
+	print("walls spawned")
+	
 
 func on_get_spawn_marker(type: for_marker_type, marker: Marker2D) -> void:
 	match type:

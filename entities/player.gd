@@ -87,10 +87,10 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_pressed("move_left"):
 		as2d.flip_h = true
-		collision_idle.position.x = -8
+		collision_idle.position.x = -5.0
 	elif Input.is_action_pressed("move_right"):
 		as2d.flip_h = false
-		collision_idle.position.x = 8
+		collision_idle.position.x = 5.0
 
 func switch_collision_mode(mode: collision_mode) -> void:
 	match mode:
