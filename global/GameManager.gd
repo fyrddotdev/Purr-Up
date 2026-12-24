@@ -28,7 +28,6 @@ func spawn_random_platform() -> void:
 			next_platform_spawn_pos + randf_range(-16.0, 32.0)
 		)
 		add_child(platform)
-		print("platform spawned")
 
 func spawn_walls() -> void:
 	var walls: Node2D = WallsScene.instantiate()
@@ -36,7 +35,6 @@ func spawn_walls() -> void:
 		640.0 / 2.0,
 		next_wall_spawn_pos)
 	add_child(walls)
-	print("walls spawned")
 	
 
 func on_get_spawn_marker(type: for_marker_type, marker: Marker2D) -> void:

@@ -13,6 +13,11 @@ const JUMP_VELOCITY: float = -430.0
 const CLIMB_VELOCITY: float = -200.0
 var jump_remaining: int = 2
 
+# For Camera purpose ( and maybe the scoring and game state system also )
+var offset_height: int
+var min_height: int
+var current_height: int
+
 # Player State
 var is_climbing: bool = false
 
@@ -22,6 +27,7 @@ var climbable_walls_arr: Array
 # Nodes
 @onready var as2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var spawn_point: Marker2D = $Marker2D
+@onready var camera: Camera2D = $Camera2D
 @onready var collision_idle: CollisionShape2D = $CollisionIdle
 @onready var collision_walk: CollisionShape2D = $CollisionWalk
 
@@ -48,7 +54,24 @@ func _physics_process(delta: float) -> void:
 		if not is_climbing:
 			velocity += get_gravity() * delta
 	else:
+		# Set the offset_height value by self.position.y for the first time touching the ground
+		if !offset_height:
+			offset_height = int(position.y)
+		
+		# Set the current height by subtract with first_height
+		current_height = int(position.y) - offset_height
+		
+		# Set the min_height if the value is under current_height
+		if current_height < min_height:
+			min_height = current_height
+		# print(min_height, " < ", current_height, " | ", offset_height)
+		
+		# Reset the jump_remaining if touching ground
 		jump_remaining = 2
+	
+	# So here we go, we apply the bottom limit of the camera with min_height we calculated :3
+	# Even tho, for now we doesn't have a lose/win game state.
+	camera.limit_bottom = 420 + min_height
 	
 	# Handle jump.
 	if not is_climbing:

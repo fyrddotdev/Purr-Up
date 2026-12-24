@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cn50o5caogqht"]
 
+[ext_resource type="Script" uid="uid://bevu4pyu0b1fw" path="res://world/floors/flat_platform.gd" id="1_4tygu"]
 [ext_resource type="Texture2D" uid="uid://t6abmjab4mt3" path="res://assets/world/flat_grass_sm.png" id="1_vcuem"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ie5x4"]
@@ -7,6 +8,7 @@ size = Vector2(32, 7)
 
 [node name="FlatPlatform" type="StaticBody2D" unique_id=770621303]
 z_index = 2
+script = ExtResource("1_4tygu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2043551407]
 scale = Vector2(2, 2)
@@ -17,3 +19,9 @@ position = Vector2(0, 25)
 scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_ie5x4")
 one_way_collision = true
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2005501665]
+position = Vector2(0, -10)
+rect = Rect2(-34, -10, 68, 20)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
