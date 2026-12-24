@@ -4,9 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://cn50o5caogqht" path="res://world/floors/FlatPlatform.tscn" id="3_gio0d"]
 [ext_resource type="PackedScene" uid="uid://7434qrkajcnm" path="res://world/walls/walls.tscn" id="3_yh54c"]
 [ext_resource type="Texture2D" uid="uid://xjkkp36eeu1f" path="res://assets/world/flat_grass.png" id="4_gio0d"]
+[ext_resource type="Script" uid="uid://cnk2ei3f5q1y1" path="res://world/procedural_sky.gd" id="5_yh54c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yh54c"]
 size = Vector2(288.40002, 62.400017)
+
+[sub_resource type="Gradient" id="Gradient_yh54c"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yh54c"]
+gradient = SubResource("Gradient_yh54c")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+metadata/_snap_enabled = true
 
 [node name="PlainsWorld" type="Node2D" unique_id=673708649]
 
@@ -52,3 +61,18 @@ position = Vector2(-0.19998169, 0.7999878)
 scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_yh54c")
 metadata/_edit_lock_ = true
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=90839741]
+scale = Vector2(0.99999994, 0.99999994)
+scroll_scale = Vector2(0.15, 0.15)
+repeat_size = Vector2(0, 1650)
+repeat_times = 2
+
+[node name="Sky" type="Sprite2D" parent="Parallax2D" unique_id=1273263543 node_paths=PackedStringArray("player")]
+position = Vector2(-40.000004, -1276.0001)
+scale = Vector2(11.312502, 26.062506)
+texture = SubResource("GradientTexture2D_yh54c")
+centered = false
+script = ExtResource("5_yh54c")
+player = NodePath("../../Player")
+max_altitude = 2000.0

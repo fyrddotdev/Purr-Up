@@ -55,23 +55,24 @@ func _physics_process(delta: float) -> void:
 			velocity += get_gravity() * delta
 	else:
 		# Set the offset_height value by self.position.y for the first time touching the ground
-		if !offset_height:
+		if not offset_height:
 			offset_height = int(position.y)
 		
 		# Set the current height by subtract with first_height
 		current_height = int(position.y) - offset_height
 		
-		# Set the min_height if the value is under current_height
-		if current_height < min_height:
-			min_height = current_height
-		# print(min_height, " < ", current_height, " | ", offset_height)
-		
 		# Reset the jump_remaining if touching ground
 		jump_remaining = 2
 	
+	
+	# Set the min_height if the value is under current_height
+	if current_height < min_height:
+		min_height = current_height
+	# print(min_height, " < ", current_height, " | ", offset_height)
+	
 	# So here we go, we apply the bottom limit of the camera with min_height we calculated :3
 	# Even tho, for now we doesn't have a lose/win game state.
-	camera.limit_bottom = 420 + min_height
+	camera.limit_bottom = 480 + min_height
 	
 	# Handle jump.
 	if not is_climbing:

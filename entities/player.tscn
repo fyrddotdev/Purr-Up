@@ -121,7 +121,7 @@ size = Vector2(14.34375, 23.75)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e4p34"]
 size = Vector2(28, 16)
 
-[node name="Player" type="CharacterBody2D" unique_id=1852652251]
+[node name="Player" type="CharacterBody2D" unique_id=1852652251 groups=["Player"]]
 z_index = 1
 scale = Vector2(2, 2)
 script = ExtResource("1_b0kkn")
@@ -139,7 +139,7 @@ shape = SubResource("RectangleShape2D_tbnp1")
 process_callback = 0
 limit_left = 0
 limit_right = 640
-limit_bottom = 420
+limit_bottom = 480
 limit_smoothed = true
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0

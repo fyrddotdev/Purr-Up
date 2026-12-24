@@ -37,6 +37,7 @@ func spawn_walls() -> void:
 	add_child(walls)
 	
 
+# Umm... For spawning system hehe
 func on_get_spawn_marker(type: for_marker_type, marker: Marker2D) -> void:
 	match type:
 		for_marker_type.PLATFORM:
