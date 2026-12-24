@@ -80,6 +80,9 @@ func _physics_process(delta: float) -> void:
 			if jump_remaining > 0:
 				velocity.y = JUMP_VELOCITY
 				jump_remaining -= 1
+				
+				# Resetting the animation here
+				as2d.play("jump")
 	else:
 		if Input.is_action_pressed("move_jump"):
 			velocity.y = CLIMB_VELOCITY
@@ -101,20 +104,32 @@ func _physics_process(delta: float) -> void:
 		
 	move_and_slide()
 	
-	# Sprite animation, collision, and sprite facing handler
-	if direction:
-		as2d.play("walk")
-		switch_collision_mode(collision_mode.WALK)
-	else:
-		as2d.play("idle")
-		switch_collision_mode(collision_mode.IDLE)
+	# Improved Sprite animation and collision handler
+	var is_walking = direction != 0 and velocity.y == 0
 	
-	if Input.is_action_pressed("move_left"):
-		as2d.flip_h = true
-		collision_idle.position.x = -5.0
-	elif Input.is_action_pressed("move_right"):
-		as2d.flip_h = false
-		collision_idle.position.x = 5.0
+	if not is_on_floor():
+		if velocity.y < 0:
+			if as2d.animation != "jump":
+				print("jump")
+				as2d.play("jump")
+		else:
+			if as2d.animation != "fall":
+				as2d.play("fall")
+	elif is_walking:
+		if as2d.animation != "walk":
+			as2d.play("walk")
+	else:
+		if as2d.animation != "idle":
+			as2d.play("idle")
+	
+	switch_collision_mode(
+		collision_mode.WALK if is_walking else collision_mode.IDLE
+	)
+	
+	# Sprite facing handler
+	if direction != 0:
+		as2d.flip_h = direction < 0
+		collision_idle.position.x = -5.0 if direction < 0 else 5.0
 
 func switch_collision_mode(mode: collision_mode) -> void:
 	match mode:
