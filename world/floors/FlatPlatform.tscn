@@ -21,7 +21,7 @@ shape = SubResource("RectangleShape2D_ie5x4")
 one_way_collision = true
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2005501665]
-position = Vector2(0, -62)
+position = Vector2(0, -10)
 rect = Rect2(-34, -10, 68, 20)
 
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

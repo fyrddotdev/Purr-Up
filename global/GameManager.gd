@@ -1,14 +1,32 @@
 extends Node
 
-enum for_marker_type {
+# Quick info :
+# This script handle everything on the game, spawn system, gamestates, or even a scoring system
+# happen here.
+
+# Enum
+enum State {
+	GAME_OVER,
+	PLAYING,
+	PAUSING
+}
+
+enum ForMarkerType {
 	WALL,
 	PLATFORM
 }
 
-@onready var FlatPlatformScene = preload("res://world/floors/FlatPlatform.tscn")
-@onready var WallsScene = preload("res://world/walls/walls.tscn")
+# Game stats
+var curr_score: int = 0
+var high_score: int = 0
 
-signal get_spawn_marker(type: for_marker_type, marker: Marker2D)
+var game_state: State = State.PLAYING
+
+# Packed Scenes
+@onready var FlatPlatformScene: PackedScene = preload("res://world/floors/FlatPlatform.tscn")
+@onready var WallsScene: PackedScene = preload("res://world/walls/walls.tscn")
+
+signal get_spawn_marker(type: ForMarkerType, marker: Marker2D)
 
 var next_platform_spawn_pos: float
 var next_wall_spawn_pos: float
@@ -16,6 +34,16 @@ var next_wall_spawn_pos: float
 func _ready() -> void:
 	get_spawn_marker.connect(on_get_spawn_marker)
 
+# For game state
+func set_score(score: int) -> void:
+	curr_score = score
+	if curr_score > high_score:
+		high_score = curr_score
+
+func set_state(state: State) -> void:
+	game_state = state
+
+# Umm... For spawning system hehe
 func spawn_random_platform() -> void:
 	var lanes: Array[float] = [116.0, 256.0, 416.0, 540.0]
 	lanes.shuffle()
@@ -35,18 +63,16 @@ func spawn_walls() -> void:
 		640.0 / 2.0,
 		next_wall_spawn_pos)
 	add_child(walls)
-	
 
-# Umm... For spawning system hehe
-func on_get_spawn_marker(type: for_marker_type, marker: Marker2D) -> void:
+func on_get_spawn_marker(type: ForMarkerType, marker: Marker2D) -> void:
 	match type:
-		for_marker_type.PLATFORM:
+		ForMarkerType.PLATFORM:
 			if next_platform_spawn_pos == 0:
 				next_platform_spawn_pos = marker.global_position.y
 			if marker.global_position.y < next_platform_spawn_pos:
 				next_platform_spawn_pos = marker.global_position.y - randf_range(96,128)
 				spawn_random_platform()
-		for_marker_type.WALL:
+		ForMarkerType.WALL:
 			if next_wall_spawn_pos == 0:
 				next_wall_spawn_pos = marker.global_position.y
 			if marker.global_position.y < next_wall_spawn_pos:

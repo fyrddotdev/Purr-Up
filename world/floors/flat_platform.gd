@@ -11,4 +11,4 @@ func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 		# while the position is greater than player position.
 		if position.y > player.position.y:
 			queue_free()
-			print("removing " + name)
+			# print("removing " + name)

@@ -188,7 +188,7 @@ script = ExtResource("1_b0kkn")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1291744691]
 sprite_frames = SubResource("SpriteFrames_b0kkn")
 animation = &"walk"
-frame_progress = 0.9687026
+frame_progress = 0.75266045
 
 [node name="CollisionIdle" type="CollisionShape2D" parent="." unique_id=711391135]
 visible = false
@@ -199,13 +199,13 @@ shape = SubResource("RectangleShape2D_tbnp1")
 process_callback = 0
 limit_left = 0
 limit_right = 640
-limit_bottom = 480
+limit_bottom = 420
 limit_smoothed = true
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 drag_vertical_enabled = true
 drag_vertical_offset = -1.0
-drag_top_margin = 0.0
+drag_top_margin = 1.0
 drag_bottom_margin = 0.6
 editor_draw_limits = true
 editor_draw_drag_margin = true

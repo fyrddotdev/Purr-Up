@@ -32,6 +32,7 @@ var climbable_walls_arr: Array
 @onready var collision_idle: CollisionShape2D = $CollisionIdle
 @onready var collision_walk: CollisionShape2D = $CollisionWalk
 @onready var player_walk_particles: GlobalCustomParticleScript = $PlayerWalkParticles
+var game_ui: GameUI
 
 # Preload Scenes
 @onready var jump_particle_scene: PackedScene = preload("res://world/particles/player_jump_particles.tscn")
@@ -42,17 +43,20 @@ func _ready() -> void:
 	for i: Area2D in climbable_walls_arr:
 		i.body_entered.connect(_on_player_enter_climbable_walls)
 		i.body_exited.connect(_on_player_leave_climbable_walls)
-
+		
 	# Prevent the is_climbing state that return to true in the first time scene
 	is_climbing = false
 	
 	# Set default collision mode
 	switch_collision_mode(collision_mode.IDLE)
-
+	
+	# Get the GameUI node then assign to a variable 
+	game_ui = get_tree().get_first_node_in_group("GameUI")
+	
 func _physics_process(delta: float) -> void:
 	# Signal
-	GameManager.get_spawn_marker.emit(GameManager.for_marker_type.PLATFORM, spawn_point)
-	GameManager.get_spawn_marker.emit(GameManager.for_marker_type.WALL, spawn_point)
+	GameManager.get_spawn_marker.emit(GameManager.ForMarkerType.PLATFORM, spawn_point)
+	GameManager.get_spawn_marker.emit(GameManager.ForMarkerType.WALL, spawn_point)
 	
 	if not is_on_floor():
 		# Add the gravity.
@@ -63,58 +67,59 @@ func _physics_process(delta: float) -> void:
 		if not offset_height:
 			offset_height = int(position.y)
 		
-		# Set the current height by subtract with first_height
-		current_height = int(position.y) - offset_height
-		
 		# Reset the jump_remaining if touching ground
 		jump_remaining = 2
 	
+	# Set the current height by subtract with first_height
+	current_height = int(position.y) - offset_height
 	
 	# Set the min_height if the value is under current_height
 	if current_height < min_height:
 		min_height = current_height
+		GameManager.set_score(abs(min_height / 100.0))
 	# print(min_height, " < ", current_height, " | ", offset_height)
 	
 	# So here we go, we apply the bottom limit of the camera with min_height we calculated :3
-	# Even tho, for now we doesn't have a lose/win game state.
-	camera.limit_bottom = 480 + min_height
+	# this make the game state more easier to code!
+	camera.limit_bottom = 450 + min_height
 	
 	# Handle jump.
-	if not is_climbing:
-		if Input.is_action_just_pressed("move_jump"):
-			if jump_remaining > 0:
-				velocity.y = JUMP_VELOCITY
-				jump_remaining -= 1
-				
-				# Spawning a Jumping Particles
-				var instantiate: CPUParticles2D = jump_particle_scene.instantiate()
-				instantiate.position = spawn_particle.position
-				instantiate.emitting = true
-				add_child(instantiate)
-				
-				# Resetting the animation here
-				as2d.play("jump")
-	else:
-		if Input.is_action_pressed("move_jump"):
-			velocity.y = CLIMB_VELOCITY
-		elif Input.is_action_pressed("move_down"):
-			velocity.y = -CLIMB_VELOCITY
+	if GameManager.game_state != GameManager.State.GAME_OVER:
+		if not is_climbing:
+			if Input.is_action_just_pressed("move_jump"):
+				if jump_remaining > 0:
+					velocity.y = JUMP_VELOCITY
+					jump_remaining -= 1
+					
+					# Spawning a Jumping Particles
+					var instantiate: CPUParticles2D = jump_particle_scene.instantiate()
+					instantiate.position = spawn_particle.position
+					instantiate.emitting = true
+					add_child(instantiate)
+					
+					# Resetting the animation here
+					as2d.play("jump")
 		else:
-			velocity.y = 0
+			if Input.is_action_pressed("move_jump"):
+				velocity.y = CLIMB_VELOCITY
+			elif Input.is_action_pressed("move_down"):
+				velocity.y = -CLIMB_VELOCITY
+			else:
+				velocity.y = 0
 		
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("move_left", "move_right")
-	if direction:
-		if not is_climbing:
-			velocity.x = direction * SPEED_WALK
+	if GameManager.game_state != GameManager.State.GAME_OVER:
+		if direction:
+			if not is_climbing:
+				velocity.x = direction * SPEED_WALK
+			else:
+				velocity.x = direction * SPEED_CLIMB
 		else:
-			velocity.x = direction * SPEED_CLIMB
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED_WALK)
-		
-		
-	move_and_slide()
+			velocity.x = move_toward(velocity.x, 0, SPEED_WALK)
+			
+		move_and_slide()
 	
 	# Emitting the walk particles here
 	player_walk_particles.emitting = direction != 0 and is_on_floor()
@@ -146,7 +151,20 @@ func _physics_process(delta: float) -> void:
 		as2d.flip_h = direction < 0
 		collision_idle.position.x = -5.0 if direction < 0 else 5.0
 		player_walk_particles._walk_flip_h(direction > 0)
+	
+	# Update the score while go higher
+	game_ui.set_score_label(GameManager.curr_score)
+	
+	# Game over statement
+	if position.y > camera.limit_bottom + 64:
+		GameManager.set_state(GameManager.State.GAME_OVER)
+		game_ui.check_for_state()
+		# I'd probably never called a self queue_free on this script
+		# Cause my dumb i put everything including camera system inside it lol
+		# Maybe I'm just disabling the movement
 
+func trigger_dead() -> void:
+	pass
 
 func switch_collision_mode(mode: collision_mode) -> void:
 	match mode:

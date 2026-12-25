@@ -31,6 +31,10 @@ window/vsync/vsync_mode=0
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
+[global_group]
+
+GameUI="GameUI Only Group"
+
 [gui]
 
 common/auto_focus_strategy=1
