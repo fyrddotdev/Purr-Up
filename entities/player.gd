@@ -27,9 +27,14 @@ var climbable_walls_arr: Array
 # Nodes
 @onready var as2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var spawn_point: Marker2D = $Marker2D
+@onready var spawn_particle: Marker2D = $ParticleSpawnMarker2D
 @onready var camera: Camera2D = $Camera2D
 @onready var collision_idle: CollisionShape2D = $CollisionIdle
 @onready var collision_walk: CollisionShape2D = $CollisionWalk
+@onready var player_walk_particles: GlobalCustomParticleScript = $PlayerWalkParticles
+
+# Preload Scenes
+@onready var jump_particle_scene: PackedScene = preload("res://world/particles/player_jump_particles.tscn")
 
 func _ready() -> void:
 	# Connect all climbable walls detected in the scene
@@ -81,6 +86,12 @@ func _physics_process(delta: float) -> void:
 				velocity.y = JUMP_VELOCITY
 				jump_remaining -= 1
 				
+				# Spawning a Jumping Particles
+				var instantiate: CPUParticles2D = jump_particle_scene.instantiate()
+				instantiate.position = spawn_particle.position
+				instantiate.emitting = true
+				add_child(instantiate)
+				
 				# Resetting the animation here
 				as2d.play("jump")
 	else:
@@ -102,7 +113,11 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED_WALK)
 		
+		
 	move_and_slide()
+	
+	# Emitting the walk particles here
+	player_walk_particles.emitting = direction != 0 and is_on_floor()
 	
 	# Improved Sprite animation and collision handler
 	var is_walking = direction != 0 and velocity.y == 0
@@ -126,10 +141,12 @@ func _physics_process(delta: float) -> void:
 		collision_mode.WALK if is_walking else collision_mode.IDLE
 	)
 	
-	# Sprite facing handler
+	# Sprite & particles facing handler
 	if direction != 0:
 		as2d.flip_h = direction < 0
 		collision_idle.position.x = -5.0 if direction < 0 else 5.0
+		player_walk_particles._walk_flip_h(direction > 0)
+
 
 func switch_collision_mode(mode: collision_mode) -> void:
 	match mode:

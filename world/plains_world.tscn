@@ -1,10 +1,16 @@
 [gd_scene format=3 uid="uid://b2apbiytrmd8g"]
 
+[ext_resource type="FontFile" uid="uid://bkudkt78p4hti" path="res://assets/fonts/PixelifySans.ttf" id="1_vrbna"]
 [ext_resource type="PackedScene" uid="uid://bx7w74n5o133g" path="res://entities/player.tscn" id="2_34qhx"]
 [ext_resource type="PackedScene" uid="uid://cn50o5caogqht" path="res://world/floors/FlatPlatform.tscn" id="3_gio0d"]
 [ext_resource type="PackedScene" uid="uid://7434qrkajcnm" path="res://world/walls/walls.tscn" id="3_yh54c"]
 [ext_resource type="Texture2D" uid="uid://xjkkp36eeu1f" path="res://assets/world/flat_grass.png" id="4_gio0d"]
 [ext_resource type="Script" uid="uid://cnk2ei3f5q1y1" path="res://world/procedural_sky.gd" id="5_yh54c"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wowv1"]
+font = ExtResource("1_vrbna")
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yh54c"]
 size = Vector2(288.40002, 62.400017)
@@ -18,6 +24,30 @@ fill_to = Vector2(0.5, 1)
 metadata/_snap_enabled = true
 
 [node name="PlainsWorld" type="Node2D" unique_id=673708649]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1724816683]
+layer = 2
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1151657055]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=1697869216]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 200.0
+offset_bottom = 52.0
+text = "99999999999"
+label_settings = SubResource("LabelSettings_wowv1")
+resize_font_to_fit = true
+minimum_font_size = 25
+maximum_font_size = 40
 
 [node name="Player" parent="." unique_id=1852652251 instance=ExtResource("2_34qhx")]
 position = Vector2(320, 296)
@@ -62,20 +92,20 @@ scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_yh54c")
 metadata/_edit_lock_ = true
 
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=90839741]
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=430819200]
 scale = Vector2(0.99999994, 0.99999994)
 scroll_scale = Vector2(0.15, 0.15)
 repeat_size = Vector2(0, 1650)
 repeat_times = 2
 
-[node name="Sky" type="Sprite2D" parent="Parallax2D" unique_id=1273263543 node_paths=PackedStringArray("player")]
+[node name="Sky" type="Sprite2D" parent="Parallax2D" unique_id=205837660 node_paths=PackedStringArray("player")]
 position = Vector2(-40.000004, -1276.0001)
 scale = Vector2(11.312502, 26.062506)
 texture = SubResource("GradientTexture2D_yh54c")
 centered = false
 script = ExtResource("5_yh54c")
 player = NodePath("../../Player")
-max_altitude = 3000.0
+max_altitude = 10000.0
 high = Color(0, 0.007324004, 0.11458331, 1)
 mid = Color(0.0069304174, 0.068271324, 0.140625, 1)
 low = Color(0.20259756, 0.73612344, 1, 1)

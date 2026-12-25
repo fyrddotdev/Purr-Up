@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cqiohb4cscskg"]
+
+[ext_resource type="Script" uid="uid://cnk2ei3f5q1y1" path="res://world/procedural_sky.gd" id="1_jxd33"]
+
+[sub_resource type="Gradient" id="Gradient_yh54c"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yh54c"]
+gradient = SubResource("Gradient_yh54c")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+metadata/_snap_enabled = true
+
+[node name="Parallax2D" type="Parallax2D" unique_id=430819200]
+scale = Vector2(0.99999994, 0.99999994)
+scroll_scale = Vector2(0.15, 0.15)
+repeat_size = Vector2(0, 1650)
+repeat_times = 2
+
+[node name="Sky" type="Sprite2D" parent="." unique_id=205837660]
+position = Vector2(-40.000004, -1276.0001)
+scale = Vector2(11.312502, 26.062506)
+texture = SubResource("GradientTexture2D_yh54c")
+centered = false
+script = ExtResource("1_jxd33")
+max_altitude = 3000.0
+high = Color(0, 0.007324004, 0.11458331, 1)
+mid = Color(0.0069304174, 0.068271324, 0.140625, 1)
+low = Color(0.20259756, 0.73612344, 1, 1)
