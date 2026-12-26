@@ -6,7 +6,6 @@ enum Size {
 }
 
 var speed: float = 0
-var not_on_screen_yet: bool = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,13 +24,13 @@ func _process(delta: float) -> void:
 	position.x += delta * speed
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	if not_on_screen_yet:
-		return
-	remove_from_group("Clouds")
-	queue_free()
-	print("destroyed")
+	var player: CharacterBody2D = get_tree().get_first_node_in_group("Player")
+	
+	if position.y > player.position.y:
+		remove_from_group("Clouds")
+		queue_free()
+		print("destroyed")
 
 func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
-	not_on_screen_yet = false
-	speed = randf_range(0, 10)
+	speed = randf_range(1, 10)
 	print("start", " : ", name)

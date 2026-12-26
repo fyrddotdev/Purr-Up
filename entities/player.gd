@@ -54,6 +54,9 @@ func _ready() -> void:
 	# Get the GameUI node then assign to a variable 
 	game_ui = get_tree().get_first_node_in_group("GameUI")
 	
+	# Initialize the game from GameManager
+	GameManager.initialize_game()
+
 func _physics_process(delta: float) -> void:
 	# Signal
 	GameManager.get_spawn_marker.emit(GameManager.ForMarkerType.PLATFORM, spawn_point)
@@ -83,7 +86,8 @@ func _physics_process(delta: float) -> void:
 	
 	# So here we go, we apply the bottom limit of the camera with min_height we calculated :3
 	# this make the game state more easier to code!
-	camera.limit_bottom = 480 + min_height
+	if position.y < 0:
+		camera.limit_bottom = 520 + min_height
 	
 	# Handle jump.
 	if GameManager.game_state != GameManager.State.GAME_OVER:

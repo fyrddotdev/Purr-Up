@@ -14,5 +14,5 @@ func cat_dead_effect() -> void:
 	tween.tween_property(self, "modulate:a", 0, 2)
 
 func _on_tween_finished() -> void:
-	pass
-	#queue_free()
+	queue_free()
+	GameManager.restart_game()

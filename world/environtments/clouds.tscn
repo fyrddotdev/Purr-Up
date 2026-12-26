@@ -45,7 +45,7 @@ animation = &"big"
 script = ExtResource("3_milet")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=687151166]
-position = Vector2(-5, 1)
+position = Vector2(-41, 1)
 rect = Rect2(4, -2, 2, 2)
 
 [connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
