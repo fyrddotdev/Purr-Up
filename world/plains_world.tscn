@@ -6,7 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://cn50o5caogqht" path="res://world/floors/FlatPlatform.tscn" id="3_gio0d"]
 [ext_resource type="Texture2D" uid="uid://wkcwh50ipsy4" path="res://assets/ui/panel_dialog.png" id="3_wuc35"]
 [ext_resource type="PackedScene" uid="uid://7434qrkajcnm" path="res://world/walls/walls.tscn" id="3_yh54c"]
+[ext_resource type="LabelSettings" uid="uid://qubnhwkf37w1" path="res://global/resources/label_settings_template.tres" id="4_8o6v0"]
 [ext_resource type="Texture2D" uid="uid://xjkkp36eeu1f" path="res://assets/world/flat_grass.png" id="4_gio0d"]
+[ext_resource type="Texture2D" uid="uid://cgnsry5xvc2u5" path="res://assets/ui/icon_pause.png" id="4_qw0uv"]
+[ext_resource type="Texture2D" uid="uid://c804maqfoxx4i" path="res://assets/ui/icon_play.png" id="5_8enwx"]
+[ext_resource type="Texture2D" uid="uid://c31gr5ei8gp6j" path="res://assets/ui/SimpleKeys/ESC.png" id="5_nsfjx"]
+[ext_resource type="Theme" uid="uid://rv41otw1bp2" path="res://global/resources/button_theme.tres" id="5_qw0uv"]
 [ext_resource type="Script" uid="uid://cnk2ei3f5q1y1" path="res://world/procedural_sky.gd" id="5_yh54c"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_26t04"]
@@ -19,12 +24,6 @@ outline_color = Color(0, 0, 0, 1)
 font = ExtResource("1_vrbna")
 font_size = 26
 outline_size = 4
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_wuc35"]
-font = ExtResource("1_vrbna")
-font_size = 18
-outline_size = 3
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yh54c"]
@@ -41,7 +40,7 @@ metadata/_snap_enabled = true
 [node name="PlainsWorld" type="Node2D" unique_id=673708649]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1724816683]
-layer = 2
+layer = 10
 
 [node name="GameUI" type="Control" parent="CanvasLayer" unique_id=1151657055 groups=["GameUI"]]
 layout_mode = 3
@@ -53,28 +52,67 @@ grow_vertical = 2
 script = ExtResource("1_7t4he")
 metadata/_edit_lock_ = true
 
-[node name="ScoreContainer" type="VBoxContainer" parent="CanvasLayer/GameUI" unique_id=1247167653]
+[node name="PlayingNode" type="Control" parent="CanvasLayer/GameUI" unique_id=283058850]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScoreContainer" type="VBoxContainer" parent="CanvasLayer/GameUI/PlayingNode" unique_id=1247167653]
 layout_mode = 0
 offset_left = 12.0
+offset_top = 4.0
 offset_right = 164.0
-offset_bottom = 54.0
+offset_bottom = 58.0
 theme_override_constants/separation = -8
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/GameUI/ScoreContainer" unique_id=475659531]
+[node name="Label" type="Label" parent="CanvasLayer/GameUI/PlayingNode/ScoreContainer" unique_id=475659531]
 texture_filter = 1
 layout_mode = 2
 text = "Score"
 label_settings = SubResource("LabelSettings_26t04")
 
-[node name="ScoreLabel" type="Label" parent="CanvasLayer/GameUI/ScoreContainer" unique_id=1697869216]
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/GameUI/PlayingNode/ScoreContainer" unique_id=1697869216]
 layout_mode = 2
 text = "9999999999"
 label_settings = SubResource("LabelSettings_wowv1")
 minimum_font_size = 25
 maximum_font_size = 40
 
+[node name="PauseBtn" type="Button" parent="CanvasLayer/GameUI/PlayingNode" unique_id=1370799862]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 68.0
+grow_horizontal = 0
+focus_mode = 0
+theme = ExtResource("5_qw0uv")
+icon = ExtResource("4_qw0uv")
+icon_alignment = 1
+expand_icon = true
+
+[node name="KeyEsc" type="TextureRect" parent="CanvasLayer/GameUI/PlayingNode/PauseBtn" unique_id=1730670432]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -14.0
+offset_right = 11.0
+offset_bottom = 7.0
+grow_vertical = 0
+texture = ExtResource("5_nsfjx")
+
 [node name="BGPause" type="ColorRect" parent="CanvasLayer/GameUI" unique_id=28748026]
+process_mode = 2
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -84,38 +122,74 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5254902)
 metadata/_edit_use_anchors_ = true
 
-[node name="PauseContainer" type="CenterContainer" parent="CanvasLayer/GameUI/BGPause" unique_id=704456027]
+[node name="BG" type="NinePatchRect" parent="CanvasLayer/GameUI/BGPause" unique_id=1968680800]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -90.0
-offset_top = -90.0
-offset_right = 90.0
-offset_bottom = 90.0
+offset_left = -156.5
+offset_top = -74.375
+offset_right = 156.5
+offset_bottom = 74.375
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(90, 90)
-
-[node name="BG" type="NinePatchRect" parent="CanvasLayer/GameUI/BGPause/PauseContainer" unique_id=1968680800]
-custom_minimum_size = Vector2(180, 180)
-layout_mode = 2
+pivot_offset = Vector2(156.5, 74.375)
 texture = ExtResource("3_wuc35")
-patch_margin_left = 4
-patch_margin_top = 4
-patch_margin_right = 4
-patch_margin_bottom = 4
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GameUI/BGPause/PauseContainer" unique_id=397456410]
-custom_minimum_size = Vector2(180, 180)
-layout_mode = 2
+[node name="Label" type="Label" parent="CanvasLayer/GameUI/BGPause/BG" unique_id=1018148059]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.0
+offset_top = 10.375
+offset_right = 56.0
+offset_bottom = 49.375
+grow_horizontal = 2
+text = "Paused"
+label_settings = ExtResource("4_8o6v0")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/GameUI/BGPause/PauseContainer/VBoxContainer" unique_id=1018148059]
-layout_mode = 2
-text = "TEST"
-label_settings = SubResource("LabelSettings_wuc35")
+[node name="ContinueBtn" type="Button" parent="CanvasLayer/GameUI/BGPause/BG" unique_id=2067866493]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -52.0
+offset_top = -68.75
+offset_right = 52.0
+offset_bottom = -12.75
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("5_qw0uv")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Icon" type="TextureRect" parent="CanvasLayer/GameUI/BGPause/BG/ContinueBtn" unique_id=435002105]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -19.0
+offset_right = 16.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_8enwx")
+expand_mode = 2
+stretch_mode = 4
 
 [node name="Player" parent="." unique_id=1852652251 instance=ExtResource("2_34qhx")]
 position = Vector2(320, 296)
@@ -177,3 +251,6 @@ max_altitude = 20000.0
 high = Color(0, 0.007324004, 0.11458331, 1)
 mid = Color(0.0069304174, 0.068271324, 0.140625, 1)
 low = Color(0.20259756, 0.73612344, 1, 1)
+
+[connection signal="pressed" from="CanvasLayer/GameUI/PlayingNode/PauseBtn" to="CanvasLayer/GameUI" method="_on_pause_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameUI/BGPause/BG/ContinueBtn" to="CanvasLayer/GameUI" method="_on_continue_btn_pressed"]

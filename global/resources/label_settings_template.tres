@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://qubnhwkf37w1"]
+
+[ext_resource type="FontFile" uid="uid://bkudkt78p4hti" path="res://assets/fonts/PixelifySans.ttf" id="1_ubxsc"]
+
+[resource]
+font = ExtResource("1_ubxsc")
+font_size = 32
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)

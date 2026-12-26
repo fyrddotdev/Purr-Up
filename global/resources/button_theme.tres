@@ -1,0 +1,53 @@
+[gd_resource type="Theme" format=3 uid="uid://rv41otw1bp2"]
+
+[ext_resource type="FontFile" uid="uid://bkudkt78p4hti" path="res://assets/fonts/PixelifySans.ttf" id="1_uljmx"]
+[ext_resource type="Texture2D" uid="uid://cr247cpkag2b3" path="res://assets/ui/buttons.png" id="2_4anu8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_djxiu"]
+texture = ExtResource("2_4anu8")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 16.0
+expand_margin_bottom = 2.0
+region_rect = Rect2(0, 0, 128, 64)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8enwx"]
+texture = ExtResource("2_4anu8")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 20.0
+region_rect = Rect2(0, 128, 128, 64)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qw0uv"]
+texture = ExtResource("2_4anu8")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 20.0
+region_rect = Rect2(0, 64, 128, 64)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8o6v0"]
+texture = ExtResource("2_4anu8")
+texture_margin_left = 8.0
+texture_margin_top = 12.0
+texture_margin_right = 8.0
+texture_margin_bottom = 16.0
+region_rect = Rect2(0, 192, 128, 64)
+
+[resource]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.3541667, 0.3541667, 0.3541667, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0.10416669, 0.10416669, 0.10416669, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/outline_size = 0
+Button/fonts/font = ExtResource("1_uljmx")
+Button/styles/disabled = SubResource("StyleBoxTexture_djxiu")
+Button/styles/hover = SubResource("StyleBoxTexture_8enwx")
+Button/styles/normal = SubResource("StyleBoxTexture_qw0uv")
+Button/styles/pressed = SubResource("StyleBoxTexture_8o6v0")
