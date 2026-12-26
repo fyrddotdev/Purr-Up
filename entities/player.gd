@@ -58,6 +58,7 @@ func _physics_process(delta: float) -> void:
 	# Signal
 	GameManager.get_spawn_marker.emit(GameManager.ForMarkerType.PLATFORM, spawn_point)
 	GameManager.get_spawn_marker.emit(GameManager.ForMarkerType.WALL, spawn_point)
+	GameManager.get_spawn_marker.emit(GameManager.ForMarkerType.CLOUDS, spawn_point)
 	
 	if not is_on_floor():
 		# Add the gravity.

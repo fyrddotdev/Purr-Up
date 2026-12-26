@@ -171,25 +171,9 @@ offset_bottom = -12.75
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("5_qw0uv")
+icon = ExtResource("5_8enwx")
 icon_alignment = 1
 expand_icon = true
-
-[node name="Icon" type="TextureRect" parent="CanvasLayer/GameUI/BGPause/BG/ContinueBtn" unique_id=435002105]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -12.0
-offset_top = -19.0
-offset_right = 16.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("5_8enwx")
-expand_mode = 2
-stretch_mode = 4
 
 [node name="Player" parent="." unique_id=1852652251 instance=ExtResource("2_34qhx")]
 position = Vector2(320, 296)
