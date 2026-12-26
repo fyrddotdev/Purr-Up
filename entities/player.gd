@@ -36,6 +36,7 @@ var game_ui: GameUI
 
 # Preload Scenes
 @onready var jump_particle_scene: PackedScene = preload("res://world/particles/player_jump_particles.tscn")
+@onready var dead_effect_scene: PackedScene = preload("res://world/effects/cat_dead_effect.tscn")
 
 func _ready() -> void:
 	# Connect all climbable walls detected in the scene
@@ -81,7 +82,7 @@ func _physics_process(delta: float) -> void:
 	
 	# So here we go, we apply the bottom limit of the camera with min_height we calculated :3
 	# this make the game state more easier to code!
-	camera.limit_bottom = 450 + min_height
+	camera.limit_bottom = 480 + min_height
 	
 	# Handle jump.
 	if GameManager.game_state != GameManager.State.GAME_OVER:
@@ -156,15 +157,20 @@ func _physics_process(delta: float) -> void:
 	game_ui.set_score_label(GameManager.curr_score)
 	
 	# Game over statement
-	if position.y > camera.limit_bottom + 64:
+	if position.y > camera.limit_bottom + 64 and GameManager.game_state != GameManager.State.GAME_OVER:
 		GameManager.set_state(GameManager.State.GAME_OVER)
 		game_ui.check_for_state()
+		trigger_dead()
 		# I'd probably never called a self queue_free on this script
 		# Cause my dumb i put everything including camera system inside it lol
 		# Maybe I'm just disabling the movement
 
 func trigger_dead() -> void:
-	pass
+	var instantiate: GlobalEffectScript = dead_effect_scene.instantiate()
+	instantiate.position = Vector2(position.x, position.y - 125)
+	await get_tree().create_timer(1).timeout
+	get_tree().current_scene.add_child(instantiate)
+	instantiate.cat_dead_effect()
 
 func switch_collision_mode(mode: collision_mode) -> void:
 	match mode:
