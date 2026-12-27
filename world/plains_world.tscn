@@ -14,6 +14,7 @@
 [ext_resource type="Theme" uid="uid://rv41otw1bp2" path="res://global/resources/button_theme.tres" id="5_qw0uv"]
 [ext_resource type="Script" uid="uid://cnk2ei3f5q1y1" path="res://world/procedural_sky.gd" id="5_yh54c"]
 [ext_resource type="Texture2D" uid="uid://bn5im782finb4" path="res://assets/world/backgrounds/mountains_1.png" id="14_k003b"]
+[ext_resource type="PackedScene" uid="uid://dk6e57ycy0x88" path="res://world/jumpable/spring_boost.tscn" id="15_bphhl"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_26t04"]
 font = ExtResource("1_vrbna")
@@ -189,29 +190,31 @@ color = Color(0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
 [node name="Player" parent="." unique_id=1852652251 instance=ExtResource("2_34qhx")]
-position = Vector2(320, 296)
+position = Vector2(316, 312)
 
-[node name="FlatPlatform" parent="." unique_id=770621303 instance=ExtResource("3_gio0d")]
+[node name="Platforms" type="Node" parent="." unique_id=1501119793]
+
+[node name="FlatPlatform" parent="Platforms" unique_id=770621303 instance=ExtResource("3_gio0d")]
 position = Vector2(192, 200)
 metadata/_edit_lock_ = true
 
-[node name="FlatPlatform4" parent="." unique_id=1353683070 instance=ExtResource("3_gio0d")]
+[node name="FlatPlatform4" parent="Platforms" unique_id=1353683070 instance=ExtResource("3_gio0d")]
 position = Vector2(96, 72)
 metadata/_edit_lock_ = true
 
-[node name="FlatPlatform5" parent="." unique_id=747415306 instance=ExtResource("3_gio0d")]
+[node name="FlatPlatform5" parent="Platforms" unique_id=747415306 instance=ExtResource("3_gio0d")]
 position = Vector2(544, 72)
 metadata/_edit_lock_ = true
 
-[node name="FlatPlatform6" parent="." unique_id=2007224718 instance=ExtResource("3_gio0d")]
+[node name="FlatPlatform6" parent="Platforms" unique_id=2007224718 instance=ExtResource("3_gio0d")]
 position = Vector2(320, 8)
 metadata/_edit_lock_ = true
 
-[node name="FlatPlatform2" parent="." unique_id=999667751 instance=ExtResource("3_gio0d")]
+[node name="FlatPlatform2" parent="Platforms" unique_id=999667751 instance=ExtResource("3_gio0d")]
 position = Vector2(448, 200)
 metadata/_edit_lock_ = true
 
-[node name="FlatPlatform3" parent="." unique_id=389257377 instance=ExtResource("3_gio0d")]
+[node name="FlatPlatform3" parent="Platforms" unique_id=389257377 instance=ExtResource("3_gio0d")]
 position = Vector2(320, 136)
 metadata/_edit_lock_ = true
 
@@ -270,6 +273,9 @@ modulate = Color(0.9791667, 0.9791667, 0.9791667, 1)
 position = Vector2(324, 257)
 scale = Vector2(4, 4)
 texture = ExtResource("14_k003b")
+
+[node name="SpringBoost" parent="." unique_id=956859845 groups=["Jumpable"] instance=ExtResource("15_bphhl")]
+position = Vector2(392, 320)
 
 [connection signal="pressed" from="CanvasLayer/GameUI/PlayingNode/PauseBtn" to="CanvasLayer/GameUI" method="_on_pause_btn_pressed"]
 [connection signal="pressed" from="CanvasLayer/GameUI/BGPause/BG/ContinueBtn" to="CanvasLayer/GameUI" method="_on_continue_btn_pressed"]

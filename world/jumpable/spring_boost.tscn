@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://dk6e57ycy0x88"]
+
+[ext_resource type="Script" uid="uid://beknbv74578yh" path="res://world/jumpable/jumpable_script.gd" id="1_uvi5i"]
+[ext_resource type="Texture2D" uid="uid://mrq6by8k00sm" path="res://assets/world/jumpable/spring_boost.png" id="1_x74u5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvi5i"]
+atlas = ExtResource("1_x74u5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ajix"]
+atlas = ExtResource("1_x74u5")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5hh5"]
+atlas = ExtResource("1_x74u5")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2cbd"]
+atlas = ExtResource("1_x74u5")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gpqn8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvi5i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ajix")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5hh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2cbd")
+}, {
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_u2cbd")
+}, {
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_a5hh5")
+}, {
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_5ajix")
+}, {
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_uvi5i")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvi5i"]
+size = Vector2(32, 3.9999995)
+
+[node name="SpringBoost" type="StaticBody2D" unique_id=956859845 node_paths=PackedStringArray("sprite")]
+scale = Vector2(1.5, 1.5)
+collision_layer = 3
+script = ExtResource("1_uvi5i")
+sprite = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1002225985]
+sprite_frames = SubResource("SpriteFrames_gpqn8")
+frame = 7
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1425327283]
+position = Vector2(-4.7683716e-07, 14)
+shape = SubResource("RectangleShape2D_uvi5i")

@@ -29,6 +29,7 @@ var climbable_walls_arr: Array
 @onready var spawn_point: Marker2D = $Marker2D
 @onready var spawn_particle: Marker2D = $ParticleSpawnMarker2D
 @onready var camera: Camera2D = $Camera2D
+@onready var raycast: RayCast2D = $RayCast2D
 @onready var collision_idle: CollisionShape2D = $CollisionIdle
 @onready var collision_walk: CollisionShape2D = $CollisionWalk
 @onready var player_walk_particles: GlobalCustomParticleScript = $PlayerWalkParticles
@@ -169,6 +170,17 @@ func _physics_process(delta: float) -> void:
 		GameManager.set_state(GameManager.State.GAME_OVER)
 		game_ui.check_for_state()
 		trigger_dead()
+	
+	# Raycast detection
+	if raycast.collide_with_bodies:
+		var node: Jumpable = raycast.get_collider()
+		if not node:
+			return
+		
+		# Jump Boost
+		if node.type == Jumpable.Type.JUMP_BOOST:
+			node.sprite.play()
+			velocity.y = JUMP_VELOCITY * 2
 
 func trigger_dead() -> void:
 	var instantiate: GlobalEffectScript = dead_effect_scene.instantiate()

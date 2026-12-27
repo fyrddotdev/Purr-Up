@@ -242,3 +242,7 @@ scale_amount_curve = SubResource("Curve_wuc35")
 color = Color(0.4947917, 0.3540184, 0.19866747, 1)
 script = ExtResource("6_qsoyl")
 auto_queue_free = false
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=507032530]
+target_position = Vector2(0, 18)
+collision_mask = 2
