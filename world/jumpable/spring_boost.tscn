@@ -52,7 +52,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uvi5i"]
-size = Vector2(32, 3.9999995)
+size = Vector2(32, 9.333333)
 
 [node name="SpringBoost" type="StaticBody2D" unique_id=956859845 node_paths=PackedStringArray("sprite")]
 scale = Vector2(1.5, 1.5)
@@ -61,10 +61,11 @@ script = ExtResource("1_uvi5i")
 sprite = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1002225985]
+position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_gpqn8")
 frame = 7
 frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1425327283]
-position = Vector2(-4.7683716e-07, 14)
+position = Vector2(0, -5.333334)
 shape = SubResource("RectangleShape2D_uvi5i")

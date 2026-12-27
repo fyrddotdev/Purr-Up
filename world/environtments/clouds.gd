@@ -19,8 +19,7 @@ func _ready() -> void:
 	flip_h = randi_range(0,1)
 	var r_scl: int = randi_range(1,3)
 	scale = Vector2(r_scl, r_scl)
-	print(name)
-	
+
 func _process(delta: float) -> void:
 	position.x += delta * speed
 

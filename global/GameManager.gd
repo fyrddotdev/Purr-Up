@@ -18,6 +18,12 @@ enum ForMarkerType {
 	CLOUDS,
 }
 
+# This weight is intended for spawning objects that can be jumped over
+const MAX_WEIGHT: int = 2000
+var j_weight: Dictionary = {
+	100: "jump_spring"
+}
+
 # Game stats
 var curr_score: int = 0
 var high_score: int = 0

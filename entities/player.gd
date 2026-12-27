@@ -137,7 +137,6 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		if velocity.y < 0:
 			if as2d.animation != "jump":
-				print("jump")
 				as2d.play("jump")
 		else:
 			if as2d.animation != "fall":
@@ -179,6 +178,9 @@ func _physics_process(delta: float) -> void:
 		
 		# Jump Boost
 		if node.type == Jumpable.Type.JUMP_BOOST:
+			if node.sprite.is_playing():
+				return
+			
 			node.sprite.play()
 			velocity.y = JUMP_VELOCITY * 2
 
