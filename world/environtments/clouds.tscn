@@ -1,26 +1,22 @@
 [gd_scene format=3 uid="uid://cwnal0syqi5la"]
 
-[ext_resource type="Texture2D" uid="uid://0py8cib77yo0" path="res://assets/world/big_clouds.png" id="1_8ehm6"]
-[ext_resource type="Texture2D" uid="uid://b12j27m7u07b5" path="res://assets/world/small_clouds.png" id="2_milet"]
+[ext_resource type="Texture2D" uid="uid://0py8cib77yo0" path="res://assets/world/clouds/big_clouds.png" id="1_milet"]
+[ext_resource type="Texture2D" uid="uid://b12j27m7u07b5" path="res://assets/world/clouds/small_clouds.png" id="2_cdpjq"]
 [ext_resource type="Script" uid="uid://c7sit3uhwvk5g" path="res://world/environtments/clouds.gd" id="3_milet"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cdpjq"]
-atlas = ExtResource("1_8ehm6")
-region = Rect2(0, 0, 80, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_amsjn"]
-atlas = ExtResource("2_milet")
+atlas = ExtResource("2_cdpjq")
 region = Rect2(0, 0, 48, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yqr3x"]
-atlas = ExtResource("2_milet")
+atlas = ExtResource("2_cdpjq")
 region = Rect2(48, 0, 48, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ad7kf"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_cdpjq")
+"texture": ExtResource("1_milet")
 }],
 "loop": 0,
 "name": &"big",

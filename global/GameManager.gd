@@ -55,7 +55,7 @@ func initialize_game() -> void:
 			var pos_x = randf_range(64, 640-64)
 			var pos_y = randf_range(-300, 200.0)
 			clouds.global_position = Vector2(pos_x, pos_y)
-			get_tree().current_scene.get_node("Parallax2D").add_child(clouds)
+			get_tree().current_scene.get_node("CloudParallax").add_child(clouds)
 
 func restart_game() -> void:
 	# tween first before reloading the game
@@ -113,14 +113,12 @@ func spawn_clouds() -> void:
 	if clouds_count >= 50:
 		return
 	
-	print(clouds_count)
-	
 	for i in randi_range(3,8):
 		var clouds: AnimatedSprite2D = CloudsScene.instantiate()
 		var pos_x = randf_range(64, 640-64)
 		var exact_y = next_clouds_spawn_pos + 150
 		clouds.global_position = Vector2(pos_x, randf_range(exact_y - 200, exact_y))
-		get_tree().current_scene.get_node("Parallax2D").add_child(clouds)
+		get_tree().current_scene.get_node("CloudParallax").add_child(clouds)
 
 func on_get_spawn_marker(type: ForMarkerType, marker: Marker2D) -> void:
 	match type:

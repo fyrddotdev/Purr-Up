@@ -162,13 +162,13 @@ func _physics_process(delta: float) -> void:
 	game_ui.set_score_label(GameManager.curr_score)
 	
 	# Game over statement
+	# I'd probably never call any queue_free on this script
+	# Cause dumb me, i put everything including camera system inside it lol
+	# Maybe I think im just gonna put if-else statement on everywhere ( literally )
 	if position.y > camera.limit_bottom + 64 and GameManager.game_state != GameManager.State.GAME_OVER:
 		GameManager.set_state(GameManager.State.GAME_OVER)
 		game_ui.check_for_state()
 		trigger_dead()
-		# I'd probably never called a self queue_free on this script
-		# Cause my dumb i put everything including camera system inside it lol
-		# Maybe I'm just disabling the movement
 
 func trigger_dead() -> void:
 	var instantiate: GlobalEffectScript = dead_effect_scene.instantiate()

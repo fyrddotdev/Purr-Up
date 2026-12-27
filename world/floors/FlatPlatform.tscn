@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cn50o5caogqht"]
 
 [ext_resource type="Script" uid="uid://bevu4pyu0b1fw" path="res://world/floors/flat_platform.gd" id="1_4tygu"]
-[ext_resource type="Texture2D" uid="uid://t6abmjab4mt3" path="res://assets/world/flat_grass_sm.png" id="1_vcuem"]
+[ext_resource type="Texture2D" uid="uid://c73xahhm7tvj" path="res://assets/world/blue_platform.png" id="2_4tygu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ie5x4"]
 size = Vector2(32, 7)
@@ -12,7 +12,7 @@ script = ExtResource("1_4tygu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2043551407]
 scale = Vector2(2, 2)
-texture = ExtResource("1_vcuem")
+texture = ExtResource("2_4tygu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1601484457]
 position = Vector2(0, 25)
