@@ -1,3 +1,4 @@
+class_name GameManagerNodeScript
 extends Node
 
 # Quick info :
@@ -41,8 +42,10 @@ var next_platform_spawn_pos: float
 var next_wall_spawn_pos: float
 var next_clouds_spawn_pos: float
 
+
 func _ready() -> void:
 	get_spawn_marker.connect(on_get_spawn_marker)
+	
 	initialize_game()
 
 # For game state
@@ -55,6 +58,7 @@ func set_state(state: State) -> void:
 	game_state = state
 
 func initialize_game() -> void:
+	TransitionLayer.transition_out()
 	if game_state == State.PLAYING:
 		for i in randi_range(5,10):
 			var clouds: AnimatedSprite2D = CloudsScene.instantiate()
@@ -64,34 +68,19 @@ func initialize_game() -> void:
 			get_tree().current_scene.get_node("CloudParallax").add_child(clouds)
 
 func restart_game() -> void:
-	# tween first before reloading the game
-	var tween_out: Tween = get_tree().create_tween()
-	var before_fade_rect: ColorRect = get_tree().get_first_node_in_group("GameUI").get_node("FadeRect")
-	before_fade_rect.visible = true # To fix black flickering on screen 
-	
-	tween_out.tween_property(before_fade_rect, "color:a", 1, 1)
-	# Wait for tween to finish then reload the scene and reset all variables
-	await tween_out.finished
-	before_fade_rect.visible = false # To fix black flickering on screen 
+	# New tween system :3
+	TransitionLayer.transition_in()
+	await TransitionLayer.tween.finished
+	reset_everything()
+	get_tree().reload_current_scene()
+	TransitionLayer.transition_out()
+
+func reset_everything() -> void:
 	game_state = State.PLAYING
 	curr_score = 0
 	next_platform_spawn_pos = 0
 	next_wall_spawn_pos = 0
 	next_clouds_spawn_pos = 0
-	get_tree().reload_current_scene()
-	
-	await get_tree().process_frame
-	while get_tree().get_first_node_in_group("GameUI") == null:
-		await get_tree().process_frame
-	
-	var after_fade_rect: ColorRect = get_tree().get_first_node_in_group("GameUI").get_node("FadeRect")
-	after_fade_rect.visible = true # To fix black flickering on screen
-	after_fade_rect.color.a = 1.0
-	
-	var tween_in: Tween = get_tree().create_tween()
-	tween_in.tween_property(after_fade_rect, "color:a", 0.0, 1.0)
-	await tween_in.finished
-	after_fade_rect.visible = false # To fix black flickering on screen 
 
 # Umm... For spawning system hehe
 func spawn_random_platform() -> void:

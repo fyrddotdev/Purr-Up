@@ -14,6 +14,7 @@
 [ext_resource type="Theme" uid="uid://rv41otw1bp2" path="res://global/resources/button_theme.tres" id="5_qw0uv"]
 [ext_resource type="Script" uid="uid://cnk2ei3f5q1y1" path="res://world/procedural_sky.gd" id="5_yh54c"]
 [ext_resource type="Texture2D" uid="uid://bn5im782finb4" path="res://assets/world/backgrounds/mountains_1.png" id="14_k003b"]
+[ext_resource type="Script" uid="uid://cykm0roqn832n" path="res://global/GameManager.gd" id="16_kdyna"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_26t04"]
 font = ExtResource("1_vrbna")
@@ -177,17 +178,6 @@ icon = ExtResource("5_8enwx")
 icon_alignment = 1
 expand_icon = true
 
-[node name="FadeRect" type="ColorRect" parent="CanvasLayer/GameUI" unique_id=872096811]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0)
-metadata/_edit_use_anchors_ = true
-
 [node name="Player" parent="." unique_id=1852652251 instance=ExtResource("2_34qhx")]
 position = Vector2(316, 312)
 
@@ -272,6 +262,10 @@ modulate = Color(0.9791667, 0.9791667, 0.9791667, 1)
 position = Vector2(324, 257)
 scale = Vector2(4, 4)
 texture = ExtResource("14_k003b")
+
+[node name="GameManagerNodeScript" type="Node" parent="." unique_id=2087900253]
+script = ExtResource("16_kdyna")
+metadata/_custom_type_script = "uid://cykm0roqn832n"
 
 [connection signal="pressed" from="CanvasLayer/GameUI/PlayingNode/PauseBtn" to="CanvasLayer/GameUI" method="_on_pause_btn_pressed"]
 [connection signal="pressed" from="CanvasLayer/GameUI/BGPause/BG/ContinueBtn" to="CanvasLayer/GameUI" method="_on_continue_btn_pressed"]

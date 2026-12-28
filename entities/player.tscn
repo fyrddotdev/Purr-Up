@@ -177,7 +177,7 @@ size = Vector2(14.34375, 23.75)
 size = Vector2(28, 16)
 
 [sub_resource type="Curve" id="Curve_wuc35"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.123333335, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -5.317731, 0.0, 0, 0]
+_data = [Vector2(0, 1), 0.0, 0.48923016, 0, 0, Vector2(0.5503144, 0.4076923), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.420243, 0.0, 0, 0]
 point_count = 3
 
 [node name="Player" type="CharacterBody2D" unique_id=1852652251 groups=["Player"]]
@@ -224,14 +224,15 @@ position = Vector2(0, 16)
 show_behind_parent = true
 position = Vector2(0, 16)
 emitting = false
-amount = 10
+amount = 15
+lifetime = 0.75
 randomness = 1.0
 lifetime_randomness = 0.5
 emission_shape = 3
 emission_rect_extents = Vector2(6.96, 0)
 direction = Vector2(-200, -200)
 spread = 10.0
-gravity = Vector2(0, 200)
+gravity = Vector2(0, 250)
 initial_velocity_min = 64.0
 initial_velocity_max = 64.0
 angle_min = -720.0
@@ -239,7 +240,6 @@ angle_max = 720.0
 scale_amount_min = 3.0
 scale_amount_max = 6.0
 scale_amount_curve = SubResource("Curve_wuc35")
-color = Color(0.4947917, 0.3540184, 0.19866747, 1)
 script = ExtResource("6_qsoyl")
 auto_queue_free = false
 
