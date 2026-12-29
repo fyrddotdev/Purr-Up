@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://comjbfxkyfujq" path="res://assets/entities/cat/orange/cat_idle.png" id="5_idt78"]
 [ext_resource type="FontFile" uid="uid://bkudkt78p4hti" path="res://assets/fonts/PixelifySans.ttf" id="5_pj55w"]
 [ext_resource type="Theme" uid="uid://rv41otw1bp2" path="res://global/resources/button_theme.tres" id="6_7u31g"]
+[ext_resource type="Texture2D" uid="uid://c804maqfoxx4i" path="res://assets/ui/icon_play.png" id="9_b3l6b"]
+[ext_resource type="Texture2D" uid="uid://swrfg18jpfjr" path="res://assets/ui/icon_gear.png" id="10_ah2ok"]
+[ext_resource type="Texture2D" uid="uid://hjcs6lp2sshk" path="res://assets/ui/icon_trophy.png" id="11_rop7k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b3l6b"]
 atlas = ExtResource("5_idt78")
@@ -82,7 +85,7 @@ animations = [{
 
 [sub_resource type="LabelSettings" id="LabelSettings_uljmx"]
 font = ExtResource("5_pj55w")
-font_size = 62
+font_size = 64
 outline_size = 8
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 4
@@ -121,8 +124,8 @@ position = Vector2(555.7273, 158.54546)
 [node name="Sprite2D" type="Sprite2D" parent="Decorator" unique_id=563006316]
 modulate = Color(0.9791667, 0.9791667, 0.9791667, 1)
 texture_repeat = 3
-position = Vector2(724, 212)
-scale = Vector2(4.2949214, 4.294922)
+position = Vector2(889.1622, 212)
+scale = Vector2(5.202406, 4.294922)
 texture = ExtResource("3_6l3k6")
 region_enabled = true
 region_rect = Rect2(0, 0, 364, 64)
@@ -132,33 +135,75 @@ position = Vector2(455.99997, 270)
 scale = Vector2(3.8437495, 3.8437495)
 sprite_frames = SubResource("SpriteFrames_2nuv2")
 autoplay = "default"
-frame_progress = 0.24018124
+frame_progress = 0.98254997
 
 [node name="Sprite2D2" type="Sprite2D" parent="Decorator" unique_id=1806499020]
 texture_repeat = 2
-position = Vector2(460, 422)
-scale = Vector2(3.0234382, 3.0234382)
+position = Vector2(861.74994, 422)
+scale = Vector2(5.1158857, 3.0234382)
 texture = ExtResource("5_8mrra")
 region_enabled = true
 region_rect = Rect2(0, 0, 384, 64)
 
 [node name="GUI" type="CanvasLayer" parent="." unique_id=337771084]
 
-[node name="Title" type="Label" parent="GUI" unique_id=800171350]
-offset_left = 16.0
-offset_top = 18.0
-offset_right = 260.0
-offset_bottom = 102.0
+[node name="MainMenu" type="VBoxContainer" parent="GUI" unique_id=1731653736]
+offset_top = 14.0
+offset_right = 304.0
+offset_bottom = 346.0
+theme_override_constants/separation = 32
+
+[node name="Title" type="Label" parent="GUI/MainMenu" unique_id=800171350]
+layout_mode = 2
 text = "PURR UP!"
 label_settings = SubResource("LabelSettings_uljmx")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="PlayBtn" type="Button" parent="GUI" unique_id=1857478049]
-offset_left = 58.0
-offset_top = 110.0
-offset_right = 210.0
-offset_bottom = 171.0
+[node name="MarginContainer" type="MarginContainer" parent="GUI/MainMenu" unique_id=195371901]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/MainMenu/MarginContainer" unique_id=1450549039]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="PlayBtn" type="Button" parent="GUI/MainMenu/MarginContainer/VBoxContainer" unique_id=1857478049]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_vertical = 3
 theme = ExtResource("6_7u31g")
-theme_override_font_sizes/font_size = 27
-text = "Play"
+theme_override_font_sizes/font_size = 32
+icon = ExtResource("9_b3l6b")
+icon_alignment = 1
+expand_icon = true
 
-[connection signal="pressed" from="GUI/PlayBtn" to="." method="_on_play_btn_pressed"]
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI/MainMenu/MarginContainer/VBoxContainer" unique_id=2137301298]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="SettingsBtn" type="Button" parent="GUI/MainMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1116265636]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+theme = ExtResource("6_7u31g")
+icon = ExtResource("10_ah2ok")
+icon_alignment = 1
+expand_icon = true
+
+[node name="LeaderboardBtn" type="Button" parent="GUI/MainMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1641412444]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+theme = ExtResource("6_7u31g")
+disabled = true
+icon = ExtResource("11_rop7k")
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="pressed" from="GUI/MainMenu/MarginContainer/VBoxContainer/PlayBtn" to="." method="_on_play_btn_pressed"]
