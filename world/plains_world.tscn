@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://c31gr5ei8gp6j" path="res://assets/ui/SimpleKeys/ESC.png" id="5_nsfjx"]
 [ext_resource type="Theme" uid="uid://rv41otw1bp2" path="res://global/resources/button_theme.tres" id="5_qw0uv"]
 [ext_resource type="Script" uid="uid://cnk2ei3f5q1y1" path="res://world/procedural_sky.gd" id="5_yh54c"]
+[ext_resource type="Texture2D" uid="uid://chh3w03dpbwus" path="res://assets/ui/icon_home.png" id="8_kdyna"]
 [ext_resource type="Texture2D" uid="uid://bn5im782finb4" path="res://assets/world/backgrounds/mountains_1.png" id="14_k003b"]
 [ext_resource type="Script" uid="uid://cykm0roqn832n" path="res://global/GameManager.gd" id="16_kdyna"]
 
@@ -167,14 +168,32 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -52.0
-offset_top = -68.75
-offset_right = 52.0
-offset_bottom = -12.75
+offset_left = -112.0
+offset_top = -68.375
+offset_right = -8.0
+offset_bottom = -12.375
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("5_qw0uv")
 icon = ExtResource("5_8enwx")
+icon_alignment = 1
+expand_icon = true
+
+[node name="HomeBtn" type="Button" parent="CanvasLayer/GameUI/BGPause/BG" unique_id=174480707]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -68.375
+offset_right = 112.0
+offset_bottom = -12.375
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("5_qw0uv")
+icon = ExtResource("8_kdyna")
 icon_alignment = 1
 expand_icon = true
 
@@ -269,3 +288,4 @@ metadata/_custom_type_script = "uid://cykm0roqn832n"
 
 [connection signal="pressed" from="CanvasLayer/GameUI/PlayingNode/PauseBtn" to="CanvasLayer/GameUI" method="_on_pause_btn_pressed"]
 [connection signal="pressed" from="CanvasLayer/GameUI/BGPause/BG/ContinueBtn" to="CanvasLayer/GameUI" method="_on_continue_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameUI/BGPause/BG/HomeBtn" to="CanvasLayer/GameUI" method="_on_home_btn_pressed"]

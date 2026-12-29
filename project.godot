@@ -11,9 +11,12 @@ config_version=5
 [application]
 
 config/name="Purr Up!"
-run/main_scene="uid://b2apbiytrmd8g"
+run/main_scene="uid://rak4365hqnuj"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/use_filter=false
 config/icon="res://icon.svg"
+boot_splash/minimum_display_time=1000
 
 [autoload]
 

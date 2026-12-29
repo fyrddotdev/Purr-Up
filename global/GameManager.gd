@@ -29,7 +29,7 @@ var j_weight: Dictionary = {
 var curr_score: int = 0
 var high_score: int = 0
 
-var game_state: State = State.PLAYING
+var game_state: State = State.NOT_PLAYING
 
 # Packed Scenes
 @onready var FlatPlatformScene: PackedScene = preload("res://world/floors/FlatPlatform.tscn")
@@ -45,8 +45,6 @@ var next_clouds_spawn_pos: float
 
 func _ready() -> void:
 	get_spawn_marker.connect(on_get_spawn_marker)
-	
-	initialize_game()
 
 # For game state
 func set_score(score: int) -> void:
@@ -59,6 +57,7 @@ func set_state(state: State) -> void:
 
 func initialize_game() -> void:
 	TransitionLayer.transition_out()
+	reset_everything()
 	if game_state == State.PLAYING:
 		for i in randi_range(5,10):
 			var clouds: AnimatedSprite2D = CloudsScene.instantiate()
@@ -74,6 +73,13 @@ func restart_game() -> void:
 	reset_everything()
 	get_tree().reload_current_scene()
 	TransitionLayer.transition_out()
+
+func go_to_main_menu() -> void:
+	TransitionLayer.transition_in()
+	await TransitionLayer.tween.finished
+	reset_everything()
+	get_tree().change_scene_to_file("res://world/ui/main_menu.tscn")
+	GameManager.set_state(GameManager.State.NOT_PLAYING)
 
 func reset_everything() -> void:
 	game_state = State.PLAYING

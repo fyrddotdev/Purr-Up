@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://rak4365hqnuj"]
+
+[ext_resource type="PackedScene" uid="uid://cqiohb4cscskg" path="res://world/sky.tscn" id="1_lbao6"]
+[ext_resource type="Script" uid="uid://b4cl0qkbux4vm" path="res://world/ui/main_menu.gd" id="1_t0mtm"]
+[ext_resource type="Texture2D" uid="uid://bn5im782finb4" path="res://assets/world/backgrounds/mountains_1.png" id="3_6l3k6"]
+[ext_resource type="PackedScene" uid="uid://cwnal0syqi5la" path="res://world/environtments/clouds.tscn" id="4_7bqph"]
+[ext_resource type="Texture2D" uid="uid://xjkkp36eeu1f" path="res://assets/world/flat_grass.png" id="5_8mrra"]
+[ext_resource type="Texture2D" uid="uid://comjbfxkyfujq" path="res://assets/entities/cat/orange/cat_idle.png" id="5_idt78"]
+[ext_resource type="FontFile" uid="uid://bkudkt78p4hti" path="res://assets/fonts/PixelifySans.ttf" id="5_pj55w"]
+[ext_resource type="Theme" uid="uid://rv41otw1bp2" path="res://global/resources/button_theme.tres" id="6_7u31g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3l6b"]
+atlas = ExtResource("5_idt78")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4to2"]
+atlas = ExtResource("5_idt78")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ah2ok"]
+atlas = ExtResource("5_idt78")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rop7k"]
+atlas = ExtResource("5_idt78")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7furv"]
+atlas = ExtResource("5_idt78")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_colki"]
+atlas = ExtResource("5_idt78")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucv75"]
+atlas = ExtResource("5_idt78")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yehvm"]
+atlas = ExtResource("5_idt78")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1k2em"]
+atlas = ExtResource("5_idt78")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2nuv2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3l6b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x4to2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ah2ok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rop7k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7furv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_colki")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ucv75")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yehvm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1k2em")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uljmx"]
+font = ExtResource("5_pj55w")
+font_size = 62
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0, 4.785)
+
+[node name="MainMenu" type="Node2D" unique_id=1009116194]
+script = ExtResource("1_t0mtm")
+
+[node name="Decorator" type="CanvasLayer" parent="." unique_id=1222522550]
+layer = 0
+follow_viewport_enabled = true
+
+[node name="Parallax2D" parent="Decorator" unique_id=430819200 instance=ExtResource("1_lbao6")]
+scale = Vector2(1.3877581, 1.3877581)
+scroll_offset = Vector2(-110, -128)
+
+[node name="Clouds" parent="Decorator" unique_id=589601180 instance=ExtResource("4_7bqph")]
+position = Vector2(95.727264, 122.545456)
+
+[node name="Clouds2" parent="Decorator" unique_id=602589066 instance=ExtResource("4_7bqph")]
+position = Vector2(353.72726, 182.54546)
+
+[node name="Clouds3" parent="Decorator" unique_id=1380333328 instance=ExtResource("4_7bqph")]
+position = Vector2(235.72726, 70.545456)
+
+[node name="Clouds4" parent="Decorator" unique_id=238498646 instance=ExtResource("4_7bqph")]
+position = Vector2(57, 26)
+
+[node name="Clouds5" parent="Decorator" unique_id=352299787 instance=ExtResource("4_7bqph")]
+position = Vector2(459.72726, 60.545452)
+
+[node name="Clouds6" parent="Decorator" unique_id=484584619 instance=ExtResource("4_7bqph")]
+position = Vector2(555.7273, 158.54546)
+
+[node name="Sprite2D" type="Sprite2D" parent="Decorator" unique_id=563006316]
+modulate = Color(0.9791667, 0.9791667, 0.9791667, 1)
+texture_repeat = 3
+position = Vector2(724, 212)
+scale = Vector2(4.2949214, 4.294922)
+texture = ExtResource("3_6l3k6")
+region_enabled = true
+region_rect = Rect2(0, 0, 364, 64)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Decorator" unique_id=749909128]
+position = Vector2(455.99997, 270)
+scale = Vector2(3.8437495, 3.8437495)
+sprite_frames = SubResource("SpriteFrames_2nuv2")
+autoplay = "default"
+frame_progress = 0.24018124
+
+[node name="Sprite2D2" type="Sprite2D" parent="Decorator" unique_id=1806499020]
+texture_repeat = 2
+position = Vector2(460, 422)
+scale = Vector2(3.0234382, 3.0234382)
+texture = ExtResource("5_8mrra")
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 64)
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=337771084]
+
+[node name="Title" type="Label" parent="GUI" unique_id=800171350]
+offset_left = 16.0
+offset_top = 18.0
+offset_right = 260.0
+offset_bottom = 102.0
+text = "PURR UP!"
+label_settings = SubResource("LabelSettings_uljmx")
+
+[node name="PlayBtn" type="Button" parent="GUI" unique_id=1857478049]
+offset_left = 58.0
+offset_top = 110.0
+offset_right = 210.0
+offset_bottom = 171.0
+theme = ExtResource("6_7u31g")
+theme_override_font_sizes/font_size = 27
+text = "Play"
+
+[connection signal="pressed" from="GUI/PlayBtn" to="." method="_on_play_btn_pressed"]

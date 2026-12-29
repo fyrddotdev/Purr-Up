@@ -17,11 +17,15 @@ func update_mouse_filter(is_active: bool) -> void:
 func transition_in() -> void:
 	if tween and tween.is_valid():
 		tween.kill()
+		print("killed")
+	
+	print("trigerred")
 	
 	tween = create_tween()
 	tween.tween_property(color_rect, "material:shader_parameter/circle_size", 0.0, 0.75)
 	
 	await tween.finished
+	print("finished")
 	update_mouse_filter(true)
 	_on_tween_finished()
 

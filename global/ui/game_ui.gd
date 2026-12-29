@@ -27,12 +27,17 @@ func check_for_state() -> void:
 		GameManager.State.PLAYING:
 			bg_pause.visible = false
 
-func _on_pause_btn_pressed() -> void:
-	GameManager.game_state = GameManager.State.PAUSING
+func set_paused(paused: bool) -> void:
+	GameManager.set_state(GameManager.State.PAUSING if paused else GameManager.State.PLAYING)
+	get_tree().paused = paused
 	check_for_state()
-	get_tree().paused = true
+
+func _on_pause_btn_pressed() -> void:
+	set_paused(true)
 
 func _on_continue_btn_pressed() -> void:
-	GameManager.game_state = GameManager.State.PLAYING
-	check_for_state()
-	get_tree().paused = false
+	set_paused(false)
+
+func _on_home_btn_pressed() -> void:
+	GameManager.go_to_main_menu()
+	set_paused(false)

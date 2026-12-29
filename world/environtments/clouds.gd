@@ -22,9 +22,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	position.x += delta * speed
-
+	
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	var player: CharacterBody2D = get_tree().get_first_node_in_group("Player")
+	if not player:
+		return # Prevent crashing
 	
 	if position.y > player.position.y:
 		remove_from_group("Clouds")

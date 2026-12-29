@@ -37,15 +37,15 @@ texture_margin_bottom = 16.0
 region_rect = Rect2(0, 192, 128, 64)
 
 [resource]
-Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_color = Color(1, 1, 1, 1)
 Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
 Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
-Button/colors/font_hover_color = Color(0.3541667, 0.3541667, 0.3541667, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
 Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 Button/colors/font_outline_color = Color(0, 0, 0, 1)
-Button/colors/font_pressed_color = Color(0.10416669, 0.10416669, 0.10416669, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
 Button/constants/align_to_largest_stylebox = 0
-Button/constants/outline_size = 0
+Button/constants/outline_size = 6
 Button/fonts/font = ExtResource("1_uljmx")
 Button/styles/disabled = SubResource("StyleBoxTexture_djxiu")
 Button/styles/hover = SubResource("StyleBoxTexture_8enwx")

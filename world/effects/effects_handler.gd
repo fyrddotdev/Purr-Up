@@ -15,4 +15,4 @@ func cat_dead_effect() -> void:
 
 func _on_tween_finished() -> void:
 	queue_free()
-	GameManager.restart_game()
+	GameManager.go_to_main_menu()

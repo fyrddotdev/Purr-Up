@@ -10,12 +10,17 @@ extends Sprite2D
 
 @onready var texture_grad: GradientTexture2D = texture
 
+var ratio: float
+
 func _process(_delta: float) -> void:
-	if not player or not texture_grad or not texture_grad.gradient:
+	if not texture_grad or not texture_grad.gradient:
 		return
 	
 	# Using -player.global_position.y turns upward travel into a 0.0 - 1.0 progress
-	var ratio: float = clampf(-player.global_position.y / max_altitude, 0.0, 1.0)
+	if player:
+		ratio = clampf(-player.global_position.y / max_altitude, 0.0, 1.0)
+	else:
+		ratio = 0.0
 	
 	texture_grad.gradient.set_color(0, mid.lerp(high, ratio))
 	texture_grad.gradient.set_color(1, low.lerp(mid, ratio))
