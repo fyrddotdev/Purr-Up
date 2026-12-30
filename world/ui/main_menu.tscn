@@ -243,7 +243,6 @@ theme = ExtResource("6_7u31g")
 text = "Logout"
 
 [node name="Login" type="VBoxContainer" parent="GUI" unique_id=1548074638]
-visible = false
 offset_left = -320.0
 offset_top = 14.0
 offset_bottom = 346.0

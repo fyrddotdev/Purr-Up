@@ -9,8 +9,19 @@ signal on_logout()
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Automatically connect and check the session from talo
-	Talo.player_auth.session_found.connect(func(): on_auth_responses.emit(true, "Session found!"))
-	Talo.player_auth.session_not_found.connect(func(): on_auth_responses.emit(false, "Session not found!"))
+	Talo.player_auth.session_found.connect(_on_session_occured.bind(true))
+	Talo.player_auth.session_not_found.connect(_on_session_occured.bind(false))
+
+func _on_session_occured(found: bool) -> void:
+	var msg: String
+	if found:
+		is_logged_in = true
+		msg = "Session found!"
+	else:
+		is_logged_in = false
+		msg = "Session not found!"
+	
+	on_auth_responses.emit(found, msg)
 
 # Authentication Manager
 func auth_register(user: String, password: String) -> void:
@@ -57,4 +68,5 @@ func auth_login(user: String, password: String) -> void:
 
 func auth_logout() -> void:
 	Talo.player_auth.logout()
+	is_logged_in = false
 	on_logout.emit()

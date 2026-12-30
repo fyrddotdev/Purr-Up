@@ -35,6 +35,10 @@ func _ready() -> void:
 	
 	# Compile allowed only alphabets and numbers
 	regex.compile("[^A-Za-z0-9_]")
+	
+	if BackendManager.is_logged_in:
+		curr_active_panel = ActivePanel.MAIN_MENU
+		update_panel()
 
 func update_panel() -> void:
 	var tween: Tween = get_tree().create_tween()
@@ -43,7 +47,6 @@ func update_panel() -> void:
 	
 	match curr_active_panel:
 		ActivePanel.LOGIN:
-			print(active_node)
 			tween.tween_property(active_node, "position:x", -320, .5)
 			tween.tween_property(login_panel, "position:x", 0, 1)
 			await tween.finished
@@ -81,7 +84,6 @@ func _on_auth_responses(success: bool, message_literal: String) -> void:
 	else:
 		if message_literal == "Session not found!":
 			curr_active_panel = ActivePanel.LOGIN
-
 			update_panel()
 		else:
 			error_label.text = message_literal
