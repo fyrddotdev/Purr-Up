@@ -14,24 +14,27 @@ var regex: RegEx = RegEx.new()
 @onready var main_menu_panel: VBoxContainer = $GUI/MainMenu
 @onready var login_panel: VBoxContainer = $GUI/Login
 
+# Main menu nodes
+@onready var logout_btn: Button = $GUI/MainMenu/LogoutBtn
+
 # Login nodes
 @onready var user_box: LineEdit = $GUI/Login/MarginContainer/VBoxContainer/UserBox
 @onready var pass_box: LineEdit = $GUI/Login/MarginContainer/VBoxContainer/PassBox
+@onready var login_btn: Button = $GUI/Login/MarginContainer/VBoxContainer/HBoxContainer/LoginBtn
+@onready var register_btn: Button = $GUI/Login/MarginContainer/VBoxContainer/HBoxContainer/RegisterBtn
+@onready var error_label: Label = $GUI/Login/MarginContainer/VBoxContainer/ErrorLabel
 
 var curr_active_panel: ActivePanel
 var active_node: Control
 
 func _ready() -> void:
 	# Connect all external signal first and do the transition at the same time
+	BackendManager.on_auth_responses.connect(_on_auth_responses)
+	BackendManager.on_logout.connect(_on_logout)
 	TransitionLayer.transition_out()
 	
 	# Compile allowed only alphabets and numbers
 	regex.compile("[^A-Za-z0-9_]")
-	
-	# Change the active panel based on login status
-	curr_active_panel = ActivePanel.MAIN_MENU if BackendManager.is_logged_in else ActivePanel.LOGIN
-	active_node = main_menu_panel
-	update_panel()
 
 func update_panel() -> void:
 	var tween: Tween = get_tree().create_tween()
@@ -70,3 +73,44 @@ func _on_user_box_text_changed(new_text: String) -> void:
 		
 		var removed_count: int = new_text.length() - cleaned_text.length()
 		user_box.caret_column = maxi(0, old_caret - removed_count)
+
+func _on_auth_responses(success: bool, message_literal: String) -> void:
+	if success:
+		curr_active_panel = ActivePanel.MAIN_MENU
+		update_panel()
+	else:
+		if message_literal == "Session not found!":
+			curr_active_panel = ActivePanel.LOGIN
+
+			update_panel()
+		else:
+			error_label.text = message_literal
+		
+		set_auth_input_state(false)
+
+func _on_logout() -> void:
+	curr_active_panel = ActivePanel.LOGIN
+	update_panel()
+
+func _on_login_btn_pressed() -> void:
+	if not user_box.text or not pass_box.text:
+		return
+	
+	BackendManager.auth_login(user_box.text, pass_box.text)
+	set_auth_input_state(true)
+
+func _on_register_btn_pressed() -> void:
+	if not user_box.text or not pass_box.text:
+		return
+	
+	BackendManager.auth_register(user_box.text, pass_box.text)
+	set_auth_input_state(true)
+
+func _on_logout_btn_pressed() -> void:
+	BackendManager.auth_logout()
+
+func set_auth_input_state(disabled: bool) -> void:
+	user_box.editable = !disabled
+	pass_box.editable = !disabled
+	login_btn.disabled = disabled
+	register_btn.disabled = disabled
