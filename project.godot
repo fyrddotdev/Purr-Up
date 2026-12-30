@@ -22,6 +22,8 @@ boot_splash/minimum_display_time=1000
 
 GameManager="*uid://cykm0roqn832n"
 TransitionLayer="*uid://duoktdy46jpb5"
+Talo="*res://addons/talo/talo_manager.gd"
+BackendManager="*uid://cwcdeaks0kgqx"
 
 [display]
 
@@ -33,7 +35,7 @@ window/vsync/vsync_mode=0
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/talo/plugin.cfg")
 
 [global_group]
 

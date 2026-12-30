@@ -92,6 +92,27 @@ shadow_size = 4
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0, 4.785)
 
+[sub_resource type="LabelSettings" id="LabelSettings_rop7k"]
+font = ExtResource("5_pj55w")
+font_size = 64
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0, 4.785)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ah2ok"]
+line_spacing = 0.0
+font = ExtResource("5_pj55w")
+font_size = 19
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_offset = Vector2(0, 4.785)
+
+[sub_resource type="Theme" id="Theme_7furv"]
+LineEdit/fonts/font = ExtResource("5_pj55w")
+
 [node name="MainMenu" type="Node2D" unique_id=1009116194]
 script = ExtResource("1_t0mtm")
 
@@ -135,7 +156,7 @@ position = Vector2(455.99997, 270)
 scale = Vector2(3.8437495, 3.8437495)
 sprite_frames = SubResource("SpriteFrames_2nuv2")
 autoplay = "default"
-frame_progress = 0.98254997
+frame_progress = 0.62064886
 
 [node name="Sprite2D2" type="Sprite2D" parent="Decorator" unique_id=1806499020]
 texture_repeat = 2
@@ -149,7 +170,7 @@ region_rect = Rect2(0, 0, 384, 64)
 
 [node name="MainMenu" type="VBoxContainer" parent="GUI" unique_id=1731653736]
 offset_top = 14.0
-offset_right = 304.0
+offset_right = 320.0
 offset_bottom = 346.0
 theme_override_constants/separation = 32
 
@@ -206,4 +227,71 @@ icon = ExtResource("11_rop7k")
 icon_alignment = 1
 expand_icon = true
 
+[node name="Login" type="VBoxContainer" parent="GUI" unique_id=1548074638]
+offset_left = -320.0
+offset_top = 14.0
+offset_bottom = 346.0
+theme_override_constants/separation = -5
+
+[node name="Title" type="Label" parent="GUI/Login" unique_id=125089814]
+layout_mode = 2
+text = "LOGIN"
+label_settings = SubResource("LabelSettings_rop7k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="GUI/Login" unique_id=1386251226]
+layout_mode = 2
+text = "Log in before starting
+the game!"
+label_settings = SubResource("LabelSettings_ah2ok")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="GUI/Login" unique_id=1385654023]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/Login/MarginContainer" unique_id=485278272]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="UserBox" type="LineEdit" parent="GUI/Login/MarginContainer/VBoxContainer" unique_id=860559781]
+layout_mode = 2
+theme = SubResource("Theme_7furv")
+placeholder_text = "Username"
+alignment = 1
+
+[node name="PassBox" type="LineEdit" parent="GUI/Login/MarginContainer/VBoxContainer" unique_id=1688429965]
+layout_mode = 2
+theme = SubResource("Theme_7furv")
+placeholder_text = "Password"
+alignment = 1
+secret = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI/Login/MarginContainer/VBoxContainer" unique_id=377801266]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+
+[node name="LoginBtn" type="Button" parent="GUI/Login/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1677086335]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("6_7u31g")
+theme_override_constants/outline_size = 4
+text = "LOGIN"
+
+[node name="RegisterBtn" type="Button" parent="GUI/Login/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1638931725]
+layout_mode = 2
+theme = ExtResource("6_7u31g")
+theme_override_constants/outline_size = 4
+text = "REGISTER"
+
 [connection signal="pressed" from="GUI/MainMenu/MarginContainer/VBoxContainer/PlayBtn" to="." method="_on_play_btn_pressed"]
+[connection signal="text_changed" from="GUI/Login/MarginContainer/VBoxContainer/UserBox" to="." method="_on_user_box_text_changed"]
