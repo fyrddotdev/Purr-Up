@@ -38,7 +38,6 @@ func _handle_identify_success(alias: TaloPlayerAlias, socket_token: String = "")
 
 	if not socket_token.is_empty():
 		Talo.socket.set_socket_token(socket_token)
-
 	identified.emit(Talo.current_alias)
 	return Talo.current_alias
 

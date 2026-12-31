@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://c804maqfoxx4i" path="res://assets/ui/icon_play.png" id="9_b3l6b"]
 [ext_resource type="Texture2D" uid="uid://swrfg18jpfjr" path="res://assets/ui/icon_gear.png" id="10_ah2ok"]
 [ext_resource type="Texture2D" uid="uid://hjcs6lp2sshk" path="res://assets/ui/icon_trophy.png" id="11_rop7k"]
+[ext_resource type="Texture2D" uid="uid://ynbjrqxqphmk" path="res://assets/ui/icon_profile.png" id="12_rop7k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b3l6b"]
 atlas = ExtResource("5_idt78")
@@ -92,13 +93,6 @@ shadow_size = 4
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0, 4.785)
 
-[sub_resource type="LabelSettings" id="LabelSettings_colki"]
-line_spacing = 0.0
-font = ExtResource("5_pj55w")
-font_size = 14
-outline_size = 3
-outline_color = Color(0, 0, 0, 1)
-
 [sub_resource type="LabelSettings" id="LabelSettings_rop7k"]
 font = ExtResource("5_pj55w")
 font_size = 64
@@ -107,6 +101,13 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 4
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0, 4.785)
+
+[sub_resource type="LabelSettings" id="LabelSettings_colki"]
+line_spacing = 0.0
+font = ExtResource("5_pj55w")
+font_size = 18
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ah2ok"]
 line_spacing = 0.0
@@ -181,6 +182,7 @@ region_rect = Rect2(0, 0, 384, 64)
 [node name="GUI" type="CanvasLayer" parent="." unique_id=337771084]
 
 [node name="MainMenu" type="VBoxContainer" parent="GUI" unique_id=1731653736]
+visible = false
 offset_left = -320.0
 offset_top = 14.0
 offset_bottom = 346.0
@@ -238,24 +240,72 @@ icon = ExtResource("11_rop7k")
 icon_alignment = 1
 expand_icon = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="GUI/MainMenu" unique_id=1316759708]
+[node name="ProfileBtn" type="Button" parent="GUI/MainMenu/MarginContainer/VBoxContainer" unique_id=677372579]
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 2
+theme = ExtResource("6_7u31g")
+icon = ExtResource("12_rop7k")
+icon_alignment = 1
+expand_icon = true
 
-[node name="UsernameLabel" type="Label" parent="GUI/MainMenu/HBoxContainer" unique_id=725472968]
+[node name="Profile" type="VBoxContainer" parent="GUI" unique_id=664103649]
+visible = false
+offset_left = -320.0
+offset_top = 14.0
+offset_bottom = 344.0
+theme_override_constants/separation = -5
+
+[node name="Title" type="Label" parent="GUI/Profile" unique_id=990007935]
+layout_mode = 2
+text = "PROFILE"
+label_settings = SubResource("LabelSettings_rop7k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="GUI/Profile" unique_id=1394022123]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="UsernameLabel" type="Label" parent="GUI/Profile/MarginContainer" unique_id=725472968]
 layout_mode = 2
 text = "UsernameLabel"
 label_settings = SubResource("LabelSettings_colki")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="LogoutBtn" type="Button" parent="GUI/MainMenu/HBoxContainer" unique_id=74471841]
-custom_minimum_size = Vector2(64, 32)
+[node name="BottomContainer" type="MarginContainer" parent="GUI/Profile" unique_id=630990329]
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_vertical = 10
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI/Profile/BottomContainer" unique_id=1316759708]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="BackBtn" type="Button" parent="GUI/Profile/BottomContainer/HBoxContainer" unique_id=98809749 groups=["BackButton"]]
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 8
 theme = ExtResource("6_7u31g")
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 16
+text = "Back"
+
+[node name="LogoutBtn" type="Button" parent="GUI/Profile/BottomContainer/HBoxContainer" unique_id=74471841]
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme = ExtResource("6_7u31g")
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
 text = "Logout"
 
 [node name="Login" type="VBoxContainer" parent="GUI" unique_id=1548074638]
@@ -283,10 +333,10 @@ vertical_alignment = 1
 [node name="MarginContainer" type="MarginContainer" parent="GUI/Login" unique_id=1385654023]
 layout_mode = 2
 offset_transform_enabled = true
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
 
 [node name="VBoxContainer" type="VBoxContainer" parent="GUI/Login/MarginContainer" unique_id=485278272]
 layout_mode = 2
@@ -335,7 +385,8 @@ vertical_alignment = 1
 autowrap_mode = 3
 
 [connection signal="pressed" from="GUI/MainMenu/MarginContainer/VBoxContainer/PlayBtn" to="." method="_on_play_btn_pressed"]
-[connection signal="pressed" from="GUI/MainMenu/HBoxContainer/LogoutBtn" to="." method="_on_logout_btn_pressed"]
+[connection signal="pressed" from="GUI/MainMenu/MarginContainer/VBoxContainer/ProfileBtn" to="." method="_on_profile_btn_pressed"]
+[connection signal="pressed" from="GUI/Profile/BottomContainer/HBoxContainer/LogoutBtn" to="." method="_on_logout_btn_pressed"]
 [connection signal="text_changed" from="GUI/Login/MarginContainer/VBoxContainer/UserBox" to="." method="_on_user_box_text_changed"]
 [connection signal="pressed" from="GUI/Login/MarginContainer/VBoxContainer/HBoxContainer/LoginBtn" to="." method="_on_login_btn_pressed"]
 [connection signal="pressed" from="GUI/Login/MarginContainer/VBoxContainer/HBoxContainer/RegisterBtn" to="." method="_on_register_btn_pressed"]

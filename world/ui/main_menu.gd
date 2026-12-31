@@ -4,21 +4,23 @@ enum ActivePanel {
 	MAIN_MENU,
 	LOGIN,
 	LEADERBOARD,
+	PROFILE,
 	SETTINGS
 }
 
 # Initialize RegEx for userbox
 var regex: RegEx = RegEx.new()
 
-# Every panels
-@onready var main_menu_panel: VBoxContainer = $GUI/MainMenu
-@onready var login_panel: VBoxContainer = $GUI/Login
-
 # GUI Node
 @onready var gui_layer: CanvasLayer = $GUI
 
-# Main menu nodes
-@onready var username_label: Label = $GUI/MainMenu/HBoxContainer/UsernameLabel
+# Every panels
+@onready var main_menu_panel: VBoxContainer = $GUI/MainMenu
+@onready var profile_panel: VBoxContainer = $GUI/Profile
+@onready var login_panel: VBoxContainer = $GUI/Login
+
+# Profile nodes
+@onready var username_label: Label = $GUI/Profile/MarginContainer/UsernameLabel
 
 # Login nodes
 @onready var user_box: LineEdit = $GUI/Login/MarginContainer/VBoxContainer/UserBox
@@ -48,12 +50,19 @@ func _ready() -> void:
 	for n: Control in gui_layer.get_children():
 		if not n.visible:
 			n.visible = true
-
+	
+	# Automatically connects all "BackButton" group nodes
+	for n: Button in get_tree().get_nodes_in_group("BackButton"):
+		n.pressed.connect(_on_back_btn_pressed)
 
 func update_panel() -> void:
 	var tween: Tween = get_tree().create_tween()
 	tween.set_ease(Tween.EASE_IN_OUT)
 	tween.set_trans(Tween.TRANS_SINE)
+	
+	# Return if tween is running, prevents any repeated action
+	#if tween.is_running():
+	#	return
 	
 	if not active_node:
 		active_node = Control.new() # Prevent error object null
@@ -69,6 +78,11 @@ func update_panel() -> void:
 			tween.tween_property(main_menu_panel, "position:x", 0, 1)
 			await tween.finished
 			active_node = main_menu_panel
+		ActivePanel.PROFILE:
+			tween.tween_property(active_node, "position:x", -320, .5)
+			tween.tween_property(profile_panel, "position:x", 0, 1)
+			await tween.finished
+			active_node = profile_panel
 	
 func _on_play_btn_pressed() -> void:
 	if TransitionLayer.tween.is_running():
@@ -94,7 +108,6 @@ func _on_auth_responses(success: bool, message_literal: String) -> void:
 	if success:
 		curr_active_panel = ActivePanel.MAIN_MENU
 		update_panel()
-		BackendManager.username = Talo.current_alias.display_name
 		username_label.text = BackendManager.username
 	else:
 		if message_literal == "Session not found!":
@@ -125,6 +138,14 @@ func _on_register_btn_pressed() -> void:
 
 func _on_logout_btn_pressed() -> void:
 	BackendManager.auth_logout()
+
+func _on_profile_btn_pressed() -> void:
+	curr_active_panel = ActivePanel.PROFILE
+	update_panel()
+
+func _on_back_btn_pressed() -> void:
+	curr_active_panel = ActivePanel.MAIN_MENU
+	update_panel()
 
 func set_auth_input_state(disabled: bool) -> void:
 	user_box.editable = !disabled
