@@ -8,6 +8,8 @@ enum ActivePanel {
 	SETTINGS
 }
 
+var tween: Tween
+
 # Initialize RegEx for userbox
 var regex: RegEx = RegEx.new()
 
@@ -56,13 +58,14 @@ func _ready() -> void:
 		n.pressed.connect(_on_back_btn_pressed)
 
 func update_panel() -> void:
-	var tween: Tween = get_tree().create_tween()
+	if tween and tween.is_running():
+		return
+	
+	tween = create_tween()
 	tween.set_ease(Tween.EASE_IN_OUT)
 	tween.set_trans(Tween.TRANS_SINE)
 	
 	# Return if tween is running, prevents any repeated action
-	#if tween.is_running():
-	#	return
 	
 	if not active_node:
 		active_node = Control.new() # Prevent error object null
@@ -84,6 +87,8 @@ func update_panel() -> void:
 			await tween.finished
 			active_node = profile_panel
 	
+	tween.finished.connect(func(): tween = null, CONNECT_ONE_SHOT)
+
 func _on_play_btn_pressed() -> void:
 	if TransitionLayer.tween.is_running():
 		return

@@ -5,6 +5,7 @@ var username: String
 
 # Signals
 signal on_auth_responses(success: bool, message_literal: String)
+signal on_connection_status_changed(message_literal: String)
 signal on_logout()
 
 # Called when the node enters the scene tree for the first time.
@@ -21,7 +22,6 @@ func _ready() -> void:
 	Talo.player_auth.start_session()
 
 func _on_player_identified(player_alias: TaloPlayerAlias) -> void:
-	print(player_alias.identifier)
 	if player_alias != null:
 		username = player_alias.display_name
 	
