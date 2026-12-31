@@ -14,8 +14,11 @@ var regex: RegEx = RegEx.new()
 @onready var main_menu_panel: VBoxContainer = $GUI/MainMenu
 @onready var login_panel: VBoxContainer = $GUI/Login
 
+# GUI Node
+@onready var gui_layer: CanvasLayer = $GUI
+
 # Main menu nodes
-@onready var logout_btn: Button = $GUI/MainMenu/LogoutBtn
+@onready var username_label: Label = $GUI/MainMenu/HBoxContainer/UsernameLabel
 
 # Login nodes
 @onready var user_box: LineEdit = $GUI/Login/MarginContainer/VBoxContainer/UserBox
@@ -33,17 +36,27 @@ func _ready() -> void:
 	BackendManager.on_logout.connect(_on_logout)
 	TransitionLayer.transition_out()
 	
-	# Compile allowed only alphabets and numbers
+	# Compile allowed only alphabets and numbers in username
 	regex.compile("[^A-Za-z0-9_]")
 	
 	if BackendManager.is_logged_in:
 		curr_active_panel = ActivePanel.MAIN_MENU
+		username_label.text = BackendManager.username
 		update_panel()
+	
+	# Prevents gui from hiding because dev editor visibility changes
+	for n: Control in gui_layer.get_children():
+		if not n.visible:
+			n.visible = true
+
 
 func update_panel() -> void:
 	var tween: Tween = get_tree().create_tween()
 	tween.set_ease(Tween.EASE_IN_OUT)
 	tween.set_trans(Tween.TRANS_SINE)
+	
+	if not active_node:
+		active_node = Control.new() # Prevent error object null
 	
 	match curr_active_panel:
 		ActivePanel.LOGIN:
@@ -81,6 +94,8 @@ func _on_auth_responses(success: bool, message_literal: String) -> void:
 	if success:
 		curr_active_panel = ActivePanel.MAIN_MENU
 		update_panel()
+		BackendManager.username = Talo.current_alias.display_name
+		username_label.text = BackendManager.username
 	else:
 		if message_literal == "Session not found!":
 			curr_active_panel = ActivePanel.LOGIN

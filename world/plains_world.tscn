@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cgnsry5xvc2u5" path="res://assets/ui/icon_pause.png" id="4_qw0uv"]
 [ext_resource type="Texture2D" uid="uid://c804maqfoxx4i" path="res://assets/ui/icon_play.png" id="5_8enwx"]
 [ext_resource type="Texture2D" uid="uid://c31gr5ei8gp6j" path="res://assets/ui/SimpleKeys/ESC.png" id="5_nsfjx"]
-[ext_resource type="Theme" uid="uid://rv41otw1bp2" path="res://global/resources/button_theme.tres" id="5_qw0uv"]
+[ext_resource type="Theme" uid="uid://rv41otw1bp2" path="res://global/resources/global_themes.tres" id="5_qw0uv"]
 [ext_resource type="Script" uid="uid://cnk2ei3f5q1y1" path="res://world/procedural_sky.gd" id="5_yh54c"]
 [ext_resource type="Texture2D" uid="uid://chh3w03dpbwus" path="res://assets/ui/icon_home.png" id="8_kdyna"]
 [ext_resource type="Texture2D" uid="uid://bn5im782finb4" path="res://assets/world/backgrounds/mountains_1.png" id="14_k003b"]

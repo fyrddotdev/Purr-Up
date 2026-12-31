@@ -1,6 +1,7 @@
 extends Node
 
 var is_logged_in: bool
+var username: String
 
 # Signals
 signal on_auth_responses(success: bool, message_literal: String)
@@ -11,11 +12,14 @@ func _ready() -> void:
 	# Automatically connect and check the session from talo
 	Talo.player_auth.session_found.connect(_on_session_occured.bind(true))
 	Talo.player_auth.session_not_found.connect(_on_session_occured.bind(false))
-
+	Talo.connection_lost.connect(func(): printerr("Connection lost!"))
+	Talo.connection_restored.connect(func(): print("Connection restored!"))
+	
 func _on_session_occured(found: bool) -> void:
 	var msg: String
 	if found:
 		is_logged_in = true
+		username = Talo.current_alias.display_name
 		msg = "Session found!"
 	else:
 		is_logged_in = false
@@ -44,6 +48,7 @@ func auth_register(user: String, password: String) -> void:
 		is_logged_in = true
 		success = true
 		message_literal = "Register success!"
+		await Talo.current_player.set_prop("playerChosenName", user)
 		
 	on_auth_responses.emit(success, message_literal)
 
