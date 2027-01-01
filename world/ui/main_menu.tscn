@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://swrfg18jpfjr" path="res://assets/ui/icon_gear.png" id="10_ah2ok"]
 [ext_resource type="Texture2D" uid="uid://hjcs6lp2sshk" path="res://assets/ui/icon_trophy.png" id="11_rop7k"]
 [ext_resource type="Texture2D" uid="uid://ynbjrqxqphmk" path="res://assets/ui/icon_profile.png" id="12_rop7k"]
+[ext_resource type="PackedScene" uid="uid://bh17bvvl36l4l" path="res://global/ui/leaderboard/daily_high_score_panel.tscn" id="13_colki"]
+[ext_resource type="Script" uid="uid://cra55agg57lst" path="res://global/ui/leaderboard/daily_high_score_panel.gd" id="14_ucv75"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b3l6b"]
 atlas = ExtResource("5_idt78")
@@ -107,6 +109,19 @@ line_spacing = 0.0
 font = ExtResource("5_pj55w")
 font_size = 18
 outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_m6cux"]
+line_spacing = 0.0
+font = ExtResource("5_pj55w")
+font_size = 20
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dr1l7"]
+line_spacing = 0.0
+font = ExtResource("5_pj55w")
+outline_size = 8
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ah2ok"]
@@ -268,10 +283,41 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="UsernameLabel" type="Label" parent="GUI/Profile/MarginContainer" unique_id=725472968]
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/Profile/MarginContainer" unique_id=2107596280]
+layout_mode = 2
+
+[node name="UsernameLabel" type="Label" parent="GUI/Profile/MarginContainer/VBoxContainer" unique_id=725472968]
 layout_mode = 2
 text = "UsernameLabel"
 label_settings = SubResource("LabelSettings_colki")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="GUI/Profile/MarginContainer/VBoxContainer" unique_id=49223069]
+custom_minimum_size = Vector2(0, 144)
+layout_mode = 2
+theme = ExtResource("6_7u31g")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/Profile/MarginContainer/VBoxContainer/Panel" unique_id=1693913773]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.042857144
+anchor_top = 0.07638889
+anchor_right = 0.95714283
+anchor_bottom = 0.9236111
+metadata/_edit_use_anchors_ = true
+
+[node name="Title" type="Label" parent="GUI/Profile/MarginContainer/VBoxContainer/Panel/VBoxContainer" unique_id=615383300]
+layout_mode = 2
+text = "STATS"
+label_settings = SubResource("LabelSettings_m6cux")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="GUI/Profile/MarginContainer/VBoxContainer/Panel/VBoxContainer" unique_id=732486786]
+layout_mode = 2
+text = "High score : 0"
+label_settings = SubResource("LabelSettings_dr1l7")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -308,6 +354,7 @@ theme_override_font_sizes/font_size = 16
 text = "Logout"
 
 [node name="Login" type="VBoxContainer" parent="GUI" unique_id=1548074638]
+visible = false
 offset_left = -320.0
 offset_top = 14.0
 offset_bottom = 360.0
@@ -398,6 +445,23 @@ theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("5_pj55w")
 text = "Forgot my password!"
 flat = true
+
+[node name="Label" type="Label" parent="GUI" unique_id=203206553]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -35.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "v1.0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DailyHighScorePanel" parent="GUI" unique_id=380965563 instance=ExtResource("13_colki")]
+script = ExtResource("14_ucv75")
 
 [connection signal="pressed" from="GUI/MainMenu/MarginContainer/VBoxContainer/PlayBtn" to="." method="_on_play_btn_pressed"]
 [connection signal="pressed" from="GUI/MainMenu/MarginContainer/VBoxContainer/ProfileBtn" to="." method="_on_profile_btn_pressed"]

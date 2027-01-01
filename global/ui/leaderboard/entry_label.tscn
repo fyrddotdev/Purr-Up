@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cpk00r1uhll8j"]
+
+[ext_resource type="FontFile" uid="uid://bkudkt78p4hti" path="res://assets/fonts/PixelifySans.ttf" id="1_q0e4h"]
+[ext_resource type="Script" uid="uid://b3uyb2q3ecxhf" path="res://global/ui/leaderboard/entry_label.gd" id="2_5lxmj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_j6r7b"]
+font = ExtResource("1_q0e4h")
+font_size = 12
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="EntryLabel" type="Label" unique_id=200956677]
+text = "#1 : its.justfarid - 230"
+label_settings = SubResource("LabelSettings_j6r7b")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_5lxmj")

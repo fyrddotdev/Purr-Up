@@ -45,7 +45,6 @@ func _on_session_occured(found: bool) -> void:
 		msg = "Session not found!"
 		on_auth_responses.emit(false, msg)
 
-
 # Authentication Manager
 
 func _on_forgot_password_success() -> void:

@@ -22,7 +22,7 @@ var regex: RegEx = RegEx.new()
 @onready var login_panel: VBoxContainer = $GUI/Login
 
 # Profile nodes
-@onready var username_label: Label = $GUI/Profile/MarginContainer/UsernameLabel
+@onready var username_label: Label = $GUI/Profile/MarginContainer/VBoxContainer/UsernameLabel
 
 # Login nodes
 @onready var login_title: Label = $GUI/Login/Title

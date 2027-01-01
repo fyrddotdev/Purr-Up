@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bh17bvvl36l4l"]
+
+[ext_resource type="Theme" uid="uid://rv41otw1bp2" path="res://global/resources/global_themes.tres" id="1_5hgql"]
+[ext_resource type="FontFile" uid="uid://bkudkt78p4hti" path="res://assets/fonts/PixelifySans.ttf" id="2_gwox4"]
+[ext_resource type="Script" uid="uid://cra55agg57lst" path="res://global/ui/leaderboard/daily_high_score_panel.gd" id="2_ojlm0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ucv75"]
+font = ExtResource("2_gwox4")
+font_size = 20
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[node name="DailyHighScorePanel" type="Panel" unique_id=380965563]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_bottom = 128.0
+grow_horizontal = 0
+theme = ExtResource("1_5hgql")
+script = ExtResource("2_ojlm0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1478627951]
+layout_mode = 0
+anchor_left = 0.053846154
+anchor_top = 0.0625
+anchor_right = 0.9461538
+anchor_bottom = 0.921875
+metadata/_edit_use_anchors_ = true
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=1200620294]
+layout_mode = 2
+text = "DAILY HIGH SCORE"
+label_settings = SubResource("LabelSettings_ucv75")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1694562126]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="EntryList" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=2023851696]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MyEntry" type="Label" parent="VBoxContainer" unique_id=2086284945]
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "#4 : test_name - 67"
+horizontal_alignment = 1
+vertical_alignment = 1
