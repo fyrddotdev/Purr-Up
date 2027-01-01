@@ -10,6 +10,7 @@ font_size = 20
 shadow_size = 0
 
 [node name="LoadingLayer" type="CanvasLayer" unique_id=1784309397]
+layer = 100
 script = ExtResource("1_lwj81")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1923991947]

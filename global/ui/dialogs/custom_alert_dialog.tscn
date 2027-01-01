@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dmpj1axrousxt"]
+
+[ext_resource type="Theme" uid="uid://rv41otw1bp2" path="res://global/resources/global_themes.tres" id="1_7qy6i"]
+[ext_resource type="Script" uid="uid://dfnyb5od4melm" path="res://global/ui/dialogs/custom_alert_dialog.gd" id="1_dcbbw"]
+[ext_resource type="FontFile" uid="uid://bkudkt78p4hti" path="res://assets/fonts/PixelifySans.ttf" id="2_ohjbu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ohjbu"]
+font = ExtResource("2_ohjbu")
+font_size = 20
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dcbbw"]
+line_spacing = -5.0
+font = ExtResource("2_ohjbu")
+font_size = 12
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="CustomAlertDialog" type="Control" unique_id=214644922]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dcbbw")
+
+[node name="Panel" type="Panel" parent="." unique_id=28986738]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -134.5
+offset_top = -73.0
+offset_right = 134.5
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7qy6i")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=16221452]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.046468403
+anchor_top = 0.1
+anchor_right = 0.9535316
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer" unique_id=186654462]
+layout_mode = 2
+text = "Alert_Title"
+label_settings = SubResource("LabelSettings_ohjbu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Message" type="Label" parent="Panel/VBoxContainer" unique_id=1700093991]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam quis ornare neque."
+label_settings = SubResource("LabelSettings_dcbbw")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="YesBtn" type="Button" parent="Panel/VBoxContainer" unique_id=552377882]
+custom_maximum_size = Vector2(-1, 42)
+layout_mode = 2
+text = "Yes"
+
+[connection signal="pressed" from="Panel/VBoxContainer/YesBtn" to="." method="_on_yes_btn_pressed"]

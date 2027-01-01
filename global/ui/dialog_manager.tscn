@@ -1,3 +1,18 @@
 [gd_scene format=3 uid="uid://6b13arinuls0"]
 
+[ext_resource type="Script" uid="uid://td20752wx747" path="res://global/ui/dialog_manager.gd" id="1_aj8dn"]
+[ext_resource type="PackedScene" uid="uid://b6g48dacseo80" path="res://global/ui/dialogs/recover_account_dialog.tscn" id="2_wwwes"]
+
 [node name="DialogManager" type="CanvasLayer" unique_id=1567867335]
+layer = 10
+script = ExtResource("1_aj8dn")
+recover_account_submit_scene = ExtResource("2_wwwes")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1864613035]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+metadata/_edit_use_anchors_ = true

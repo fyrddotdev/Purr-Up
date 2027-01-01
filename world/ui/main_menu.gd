@@ -170,7 +170,7 @@ func _on_register_btn_toggled(toggled_on: bool) -> void:
 	login_desc.text = "Create a new account to play!" if toggled_on else "Log in before starting the game!"
 
 func _on_forgot_pass_btn_pressed() -> void:
-	pass # Replace with function body.
+	DialogManager.show_dialog(DialogManager.DialogList.RECOVER_ACCOUNT_SUBMIT)
 
 func _on_logout_btn_pressed() -> void:
 	BackendManager.auth_logout()

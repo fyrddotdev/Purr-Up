@@ -5,6 +5,8 @@ var username: String
 
 # Signals
 signal on_auth_responses(success: bool, message_literal: String)
+signal forgot_password_success
+signal password_reset_success
 signal on_logout()
 
 # Called when the node enters the scene tree for the first time.
@@ -16,6 +18,10 @@ func _ready() -> void:
 	Talo.player_auth.session_not_found.connect(_on_session_occured.bind(false))
 	Talo.connection_lost.connect(func(): LoadingLayer.start_loading("Connection lost, reconnecting..."))
 	Talo.connection_restored.connect(func(): LoadingLayer.stop_loading())
+	
+	# Custom signal
+	forgot_password_success.connect(_on_forgot_password_success)
+	password_reset_success.connect(_on_password_reset_success)
 	
 	Talo.player_auth.start_session()
 	
@@ -41,6 +47,13 @@ func _on_session_occured(found: bool) -> void:
 
 
 # Authentication Manager
+
+func _on_forgot_password_success() -> void:
+	DialogManager.show_dialog(DialogManager.DialogList.RECOVER_ACCOUNT_SUCCESS)
+
+func _on_password_reset_success() -> void:
+	DialogManager.show_alert(DialogManager.AlertDialogList.SIMPLE_ALERT_DIALOG, "Reset success!", "Password reset successful, please log in again on the login page!")
+
 func auth_register(user: String, password: String, email: String) -> void:
 	var res: PlayerAuthAPI.PlayerAuthResult = await Talo.player_auth.register(user, password, email)
 	var success: bool

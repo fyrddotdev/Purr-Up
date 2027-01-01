@@ -25,6 +25,7 @@ TransitionLayer="*uid://duoktdy46jpb5"
 Talo="*res://addons/talo/talo_manager.gd"
 BackendManager="*uid://cwcdeaks0kgqx"
 LoadingLayer="*uid://d4in82dolc46k"
+DialogManager="*uid://6b13arinuls0"
 
 [display]
 

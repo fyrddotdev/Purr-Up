@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://di81p2rhjnlwv"]
+
+[ext_resource type="Script" uid="uid://chhjhoc4bcivi" path="res://global/ui/dialogs/recover_code_submit_dialog.gd" id="1_iaieu"]
+[ext_resource type="Theme" uid="uid://rv41otw1bp2" path="res://global/resources/global_themes.tres" id="1_lu0u4"]
+[ext_resource type="FontFile" uid="uid://bkudkt78p4hti" path="res://assets/fonts/PixelifySans.ttf" id="2_iaieu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6cvcd"]
+font = ExtResource("2_iaieu")
+font_size = 28
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7bjv3"]
+font = ExtResource("2_iaieu")
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_q8513"]
+font = ExtResource("2_iaieu")
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="RecoverCodeSubmitDialog" type="Control" unique_id=2080955503]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iaieu")
+
+[node name="Panel" type="Panel" parent="." unique_id=655719737]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -103.0
+offset_right = 200.0
+offset_bottom = 103.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_lu0u4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=744404002]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04411765
+anchor_top = 0.06521739
+anchor_right = 0.9558824
+anchor_bottom = 0.9347826
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer" unique_id=2090676175]
+layout_mode = 2
+text = "Recover Code"
+label_settings = SubResource("LabelSettings_6cvcd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="Panel/VBoxContainer" unique_id=866959726]
+layout_mode = 2
+text = "The code has been sent, check your email!"
+label_settings = SubResource("LabelSettings_7bjv3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/VBoxContainer" unique_id=844475819]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/MarginContainer" unique_id=91076908]
+layout_mode = 2
+
+[node name="CodeBox" type="LineEdit" parent="Panel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1248731415]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+placeholder_text = "Code"
+alignment = 1
+
+[node name="NewPassBox" type="LineEdit" parent="Panel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=2080451301]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "New Password"
+alignment = 1
+secret = true
+
+[node name="Status" type="Label" parent="Panel/VBoxContainer" unique_id=1459615710]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_q8513")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubmitBtn" type="Button" parent="Panel/VBoxContainer" unique_id=1196091901]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 16
+text = "Submit"
+
+[connection signal="pressed" from="Panel/VBoxContainer/SubmitBtn" to="." method="_on_submit_btn_pressed"]
