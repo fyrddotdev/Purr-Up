@@ -24,6 +24,7 @@ GameManager="*uid://cykm0roqn832n"
 TransitionLayer="*uid://duoktdy46jpb5"
 Talo="*res://addons/talo/talo_manager.gd"
 BackendManager="*uid://cwcdeaks0kgqx"
+LoadingLayer="*uid://d4in82dolc46k"
 
 [display]
 

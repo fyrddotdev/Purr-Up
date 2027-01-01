@@ -5,29 +5,31 @@ var username: String
 
 # Signals
 signal on_auth_responses(success: bool, message_literal: String)
-signal on_connection_status_changed(message_literal: String)
 signal on_logout()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Automatically connect and check the session from talo
 	Talo.players.identified.connect(_on_player_identified)
-	Talo.players.identification_failed.connect(func(err): printerr("Identification error: ", err.code))
-	Talo.players.identification_started.connect(func(): print("Identification started"))
+	Talo.players.identification_failed.connect(func(err: TaloIdentifyError): LoadingLayer.start_loading("Identification error!, code :" + str(err.code)))
 	Talo.player_auth.session_found.connect(_on_session_occured.bind(true))
 	Talo.player_auth.session_not_found.connect(_on_session_occured.bind(false))
-	Talo.connection_lost.connect(func(): printerr("Connection lost!"))
-	Talo.connection_restored.connect(func(): print("Connection restored!"))
+	Talo.connection_lost.connect(func(): LoadingLayer.start_loading("Connection lost, reconnecting..."))
+	Talo.connection_restored.connect(func(): LoadingLayer.stop_loading())
 	
 	Talo.player_auth.start_session()
+	
+	await get_tree().physics_frame
+	LoadingLayer.start_loading("Connecting...")
 
 func _on_player_identified(player_alias: TaloPlayerAlias) -> void:
 	if player_alias != null:
 		username = player_alias.display_name
-	
+		
 	on_auth_responses.emit(true, "Session found!")
 
 func _on_session_occured(found: bool) -> void:
+	LoadingLayer.start_loading("Checking session...")
 	var msg: String
 	if found:
 		is_logged_in = true
@@ -39,8 +41,8 @@ func _on_session_occured(found: bool) -> void:
 
 
 # Authentication Manager
-func auth_register(user: String, password: String) -> void:
-	var res: PlayerAuthAPI.PlayerAuthResult = await Talo.player_auth.register(user, password)
+func auth_register(user: String, password: String, email: String) -> void:
+	var res: PlayerAuthAPI.PlayerAuthResult = await Talo.player_auth.register(user, password, email)
 	var success: bool
 	var message_literal: String
 	
