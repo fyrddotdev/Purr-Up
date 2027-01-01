@@ -359,7 +359,6 @@ layout_mode = 2
 theme = ExtResource("6_7u31g")
 placeholder_text = "Email"
 alignment = 1
-secret = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="GUI/Login/MarginContainer/VBoxContainer" unique_id=377801266]
 custom_minimum_size = Vector2(0, 64)

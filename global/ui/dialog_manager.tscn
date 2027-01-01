@@ -2,11 +2,15 @@
 
 [ext_resource type="Script" uid="uid://td20752wx747" path="res://global/ui/dialog_manager.gd" id="1_aj8dn"]
 [ext_resource type="PackedScene" uid="uid://b6g48dacseo80" path="res://global/ui/dialogs/recover_account_dialog.tscn" id="2_wwwes"]
+[ext_resource type="PackedScene" uid="uid://di81p2rhjnlwv" path="res://global/ui/dialogs/recover_code_submit_dialog.tscn" id="3_2a7ym"]
+[ext_resource type="PackedScene" uid="uid://dmpj1axrousxt" path="res://global/ui/dialogs/custom_alert_dialog.tscn" id="4_vckqt"]
 
 [node name="DialogManager" type="CanvasLayer" unique_id=1567867335]
 layer = 10
 script = ExtResource("1_aj8dn")
 recover_account_submit_scene = ExtResource("2_wwwes")
+recover_account_success_scene = ExtResource("3_2a7ym")
+simple_alert_dialog_scene = ExtResource("4_vckqt")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1864613035]
 anchors_preset = 15

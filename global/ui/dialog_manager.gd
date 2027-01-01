@@ -34,5 +34,5 @@ func show_alert(dialog: AlertDialogList, ...args: Array) -> void:
 	match dialog:
 		AlertDialogList.SIMPLE_ALERT_DIALOG:
 			var i: Control = simple_alert_dialog_scene.instantiate()
-			i.init(args)
+			i.init(args[0], args[1])
 			add_child(i)
