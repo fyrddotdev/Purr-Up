@@ -15,3 +15,4 @@ func _ready() -> void:
 			i.display_name = item_data.displayName
 			i.price = item_data.tunaCoinPrice
 			i.res.texture = item_data.res
+			i.tooltip_text = i.display_name

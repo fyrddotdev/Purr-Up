@@ -69,7 +69,7 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 0
 shadow_offset = Vector2(0, 4.785)
 
-[node name="playe" type="Node2D" unique_id=1009116194]
+[node name="MainMenu" type="Node2D" unique_id=1009116194]
 script = ExtResource("1_t0mtm")
 
 [node name="Decorator" type="CanvasLayer" parent="." unique_id=1222522550]
@@ -500,7 +500,6 @@ offset_top = -18.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("6_7u31g")
-metadata/_edit_use_anchors_ = true
 
 [node name="BuyBtn" type="Button" parent="CustomizeGUI/Accessories/HBoxContainer" unique_id=603082028]
 layout_mode = 2

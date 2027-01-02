@@ -11,6 +11,11 @@ const ACCESSORIES_LIST: Dictionary = {
 				"displayName": "Baker Boy Cap",
 				"tunaCoinPrice": 500,
 				"res": preload("res://assets/accessories/hats/baker_boy_cap.png")
+		},
+		"watafak_cap": {
+				"displayName": "Watafak Cap",
+				"tunaCoinPrice": 500,
+				"res": preload("res://assets/accessories/hats/baker_boy_cap.png")
 		}
 	}
 }

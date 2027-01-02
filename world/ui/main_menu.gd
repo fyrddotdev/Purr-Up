@@ -21,6 +21,10 @@ var tween_camera: Tween
 @onready var gui_layer: CanvasLayer = $GUI
 @onready var customize_gui_layer: CanvasLayer = $CustomizeGUI
 
+# Right side nodes
+@onready var customize_btn: Button = $GUI/CustomizeBtn
+@onready var daily_high_score_panel: Panel = $GUI/DailyHighScorePanel
+
 # Every panels
 @onready var main_menu_panel: VBoxContainer = $GUI/MainMenu
 @onready var profile_panel: VBoxContainer = $GUI/Profile
@@ -61,6 +65,11 @@ func _ready() -> void:
 	for n: Control in gui_layer.get_children():
 		if not n.visible:
 			n.visible = true
+	
+	gui_layer.visible = true
+	customize_btn.visible = false
+	daily_high_score_panel.visible = false
+	customize_gui_layer.visible = false
 	
 	# Automatically connects all "BackButton" group nodes
 	for n: Button in get_tree().get_nodes_in_group("BackButton"):
@@ -158,6 +167,8 @@ func _on_auth_responses(success: bool, message_literal: String) -> void:
 		curr_active_panel = ActivePanel.MAIN_MENU
 		update_panel()
 		username_label.text = BackendManager.username
+		customize_btn.visible = true
+		daily_high_score_panel.visible = true
 	else:
 		if message_literal == "Session not found!":
 			curr_active_panel = ActivePanel.LOGIN
@@ -172,19 +183,16 @@ func _on_logout() -> void:
 
 func _on_proceed_btn_pressed() -> void:
 	if not user_box.text or not pass_box.text:
-		print("empty!")
 		return
 	
 	if register_btn.button_pressed:
 		if not email_box.text:
 			return
 		
-		print("register")
 		
 		LoadingLayer.start_loading("Registering...")
 		BackendManager.auth_register(user_box.text, pass_box.text, email_box.text)
 	else:
-		print("login")
 		LoadingLayer.start_loading("Logging in...")
 		BackendManager.auth_login(user_box.text, pass_box.text)
 

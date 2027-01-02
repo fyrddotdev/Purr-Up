@@ -109,7 +109,7 @@ func make_request(
 
 	var http_request := HTTPRequest.new()
 	add_child(http_request)
-	http_request.timeout = 15
+	http_request.timeout = 30
 	http_request.accept_gzip = true
 	http_request.name = "%s %s" % [_get_method_name(method), url]
 	http_request.use_threads = Talo.settings.requests_use_threads

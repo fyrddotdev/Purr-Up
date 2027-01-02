@@ -218,3 +218,8 @@ func _on_player_leave_climbable_walls(body: Node2D) -> void:
 	if body != self:
 		return
 	is_climbing = false
+
+func _on_animated_sprite_2d_animation_changed() -> void:
+	var anim_player: AnimationPlayer = $AnimationPlayer
+	anim_player.play(as2d.animation)
+	print(anim_player.current_animation)
