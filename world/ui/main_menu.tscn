@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://hjcs6lp2sshk" path="res://assets/ui/icon_trophy.png" id="11_rop7k"]
 [ext_resource type="Texture2D" uid="uid://ynbjrqxqphmk" path="res://assets/ui/icon_profile.png" id="12_rop7k"]
 [ext_resource type="PackedScene" uid="uid://bh17bvvl36l4l" path="res://global/ui/leaderboard/daily_high_score_panel.tscn" id="13_colki"]
+[ext_resource type="Script" uid="uid://cm6jptq2uvm1j" path="res://world/ui/customize_gui.gd" id="14_colki"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_uljmx"]
 font = ExtResource("5_pj55w")
@@ -409,6 +410,7 @@ flat = true
 metadata/_edit_use_anchors_ = true
 
 [node name="CustomizeGUI" type="CanvasLayer" parent="." unique_id=1354748448]
+script = ExtResource("14_colki")
 
 [node name="CustomizeBtn" type="Button" parent="CustomizeGUI" unique_id=1618195828]
 offset_right = 97.0
@@ -419,38 +421,59 @@ theme_override_font_sizes/font_size = 25
 text = "< Back"
 flat = true
 
-[node name="TabContainer" type="TabContainer" parent="CustomizeGUI" unique_id=767364306]
-anchors_preset = 11
-anchor_left = 1.0
+[node name="Accessories" type="Control" parent="CustomizeGUI" unique_id=1892294032]
+layout_mode = 3
+anchor_left = 0.5
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -292.0
-offset_top = 8.0
-offset_right = -6.0
-offset_bottom = -6.0
 grow_horizontal = 0
 grow_vertical = 2
-theme = ExtResource("6_7u31g")
-current_tab = 0
+metadata/_edit_use_anchors_ = true
 
-[node name="Hat" type="TabBar" parent="CustomizeGUI/TabContainer" unique_id=1399062328]
-layout_mode = 2
-metadata/_tab_index = 0
-
-[node name="GridContainer" type="GridContainer" parent="CustomizeGUI/TabContainer/Hat" unique_id=1766728696]
+[node name="TabContainer" type="TabContainer" parent="CustomizeGUI/Accessories" unique_id=767364306]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("6_7u31g")
+current_tab = 0
 
-[node name="Particles" type="TabBar" parent="CustomizeGUI/TabContainer" unique_id=162939090]
+[node name="Hat" type="TabBar" parent="CustomizeGUI/Accessories/TabContainer" unique_id=1399062328]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CustomizeGUI/Accessories/TabContainer/Hat" unique_id=575487696]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -134.0
+offset_top = -122.0
+offset_right = 134.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="GridContainer" type="GridContainer" parent="CustomizeGUI/Accessories/TabContainer/Hat/ScrollContainer" unique_id=1766728696]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 4
+
+[node name="Particles" type="TabBar" parent="CustomizeGUI/Accessories/TabContainer" unique_id=162939090]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="Label" type="Label" parent="CustomizeGUI/TabContainer/Particles" unique_id=1214744925]
+[node name="Label" type="Label" parent="CustomizeGUI/Accessories/TabContainer/Particles" unique_id=1214744925]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -465,6 +488,27 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 24
 text = "Coming soon!"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CustomizeGUI/Accessories" unique_id=519746637]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0375
+anchor_top = 0.8972222
+anchor_right = 0.9625
+anchor_bottom = 0.96666664
+offset_top = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("6_7u31g")
+metadata/_edit_use_anchors_ = true
+
+[node name="BuyBtn" type="Button" parent="CustomizeGUI/Accessories/HBoxContainer" unique_id=603082028]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "Equip"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2130308747]
 position = Vector2(320, 180)

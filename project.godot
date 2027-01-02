@@ -27,6 +27,7 @@ Talo="*res://addons/talo/talo_manager.gd"
 BackendManager="*uid://cwcdeaks0kgqx"
 LoadingLayer="*uid://d4in82dolc46k"
 DialogManager="*uid://6b13arinuls0"
+AccessoriesManager="*uid://b313i4hjhh7na"
 
 [display]
 
