@@ -42,6 +42,8 @@ var next_platform_spawn_pos: float
 var next_wall_spawn_pos: float
 var next_clouds_spawn_pos: float
 
+# Accessories
+var selected_hat: String
 
 func _ready() -> void:
 	get_spawn_marker.connect(on_get_spawn_marker)

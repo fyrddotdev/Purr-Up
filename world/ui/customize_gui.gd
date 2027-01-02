@@ -8,7 +8,7 @@ extends CanvasLayer
 func _ready() -> void:
 	for hat_id in AccessoriesManager.ACCESSORIES_LIST:
 		for item in AccessoriesManager.ACCESSORIES_LIST[hat_id]:
-			var item_data: Dictionary =  AccessoriesManager.ACCESSORIES_LIST[hat_id][item]
+			var item_data: Dictionary = AccessoriesManager.ACCESSORIES_LIST[hat_id][item]
 			var i: AccessoriesItems = accessories_item_scene.instantiate()
 			hat_grid_container.add_child(i)
 			i.code_name = item
@@ -16,3 +16,9 @@ func _ready() -> void:
 			i.price = item_data.tunaCoinPrice
 			i.res.texture = item_data.res
 			i.tooltip_text = i.display_name
+			
+			if item_data.get("settings"):
+				var options: Dictionary = AccessoriesManager.ACCESSORIES_LIST[hat_id][item]["settings"]
+				
+				i.res.position.x += options["offset_x"] if options.get("offset_x") else 0
+				i.res.position.y += options["offset_y"] if options.get("offset_y") else 0

@@ -6,6 +6,15 @@ enum collision_mode {
 	IDLE
 }
 
+# Offest Cap Marker
+@onready var cap_marker: Marker2D = $CapMarker
+var cap_pos: Dictionary[StringName, Array] = {
+	&"idle": [Vector2(5, -5), Vector2(5, -5), Vector2(5, -6), Vector2(5, -6), Vector2(5, -5), Vector2(5, -5), Vector2(5, -4), Vector2(5, -4), Vector2(5, -5), Vector2(5, -5)],
+	&"jump": [Vector2(6, 0), Vector2(6, -7), Vector2(6, -11), Vector2(7, -8)],
+	&"walk": [Vector2(6,-6), Vector2(6,-3), Vector2(6,-2), Vector2(6,0), Vector2(6,-7)],
+	&"fall": [Vector2(7,-7), Vector2(7,-6)]
+}
+
 # This is for main menu
 @export var is_display: bool = false
 
@@ -64,6 +73,16 @@ func _ready() -> void:
 	else:
 		# Main menu state only
 		as2d.play("idle")
+
+func _process(_delta: float) -> void:
+	var anim: StringName = as2d.animation
+	var frame: int = as2d.frame
+	
+	if cap_pos.has(anim) and frame < cap_pos[anim].size():
+		var offset: Vector2 = cap_pos[anim][frame]
+		if as2d.flip_h:
+			offset.x = -offset.x
+		cap_marker.position = offset
 
 func _physics_process(delta: float) -> void:
 	if not is_display:
@@ -218,8 +237,3 @@ func _on_player_leave_climbable_walls(body: Node2D) -> void:
 	if body != self:
 		return
 	is_climbing = false
-
-func _on_animated_sprite_2d_animation_changed() -> void:
-	var anim_player: AnimationPlayer = $AnimationPlayer
-	anim_player.play(as2d.animation)
-	print(anim_player.current_animation)

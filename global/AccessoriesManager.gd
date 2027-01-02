@@ -12,10 +12,13 @@ const ACCESSORIES_LIST: Dictionary = {
 				"tunaCoinPrice": 500,
 				"res": preload("res://assets/accessories/hats/baker_boy_cap.png")
 		},
-		"watafak_cap": {
-				"displayName": "Watafak Cap",
+		"wizard_hat": {
+				"displayName": "Wizard Hat",
 				"tunaCoinPrice": 500,
-				"res": preload("res://assets/accessories/hats/baker_boy_cap.png")
+				"res": preload("res://assets/accessories/hats/wizard_hat.png"),
+				"settings": {
+					"offset_y": 4
+				}
 		}
 	}
 }
