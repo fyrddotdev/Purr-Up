@@ -13,8 +13,13 @@ var tween: Tween
 # Initialize RegEx for userbox
 var regex: RegEx = RegEx.new()
 
+# Camera
+var tween_camera: Tween
+@onready var camera: Camera2D = $Camera2D
+
 # GUI Node
 @onready var gui_layer: CanvasLayer = $GUI
+@onready var customize_gui_layer: CanvasLayer = $CustomizeGUI
 
 # Every panels
 @onready var main_menu_panel: VBoxContainer = $GUI/MainMenu
@@ -60,6 +65,28 @@ func _ready() -> void:
 	# Automatically connects all "BackButton" group nodes
 	for n: Button in get_tree().get_nodes_in_group("BackButton"):
 		n.pressed.connect(_on_back_btn_pressed)
+	
+	# Make current camera
+	camera.make_current()
+
+func toogle_customize() -> void:
+	if tween_camera and tween_camera.is_running():
+		return
+	
+	tween_camera = create_tween()
+	tween_camera.set_ease(Tween.EASE_IN_OUT)
+	tween_camera.set_trans(Tween.TRANS_SINE)
+	
+	if camera.position.x == 320:
+		gui_layer.visible = false
+		tween_camera.tween_property(camera, "position:x", 640, 1.0)
+		tween_camera.tween_callback(func(): customize_gui_layer.visible = true)
+	elif camera.position.x == 640:
+		customize_gui_layer.visible = false
+		tween_camera.tween_property(camera, "position:x", 320, 1.0)
+		tween_camera.tween_callback(func(): gui_layer.visible = true)
+
+	
 
 func update_panel() -> void:
 	if tween and tween.is_running():
@@ -174,3 +201,6 @@ func _on_forgot_pass_btn_pressed() -> void:
 
 func _on_logout_btn_pressed() -> void:
 	BackendManager.auth_logout()
+
+func _on_customize_btn_pressed() -> void:
+	toogle_customize()

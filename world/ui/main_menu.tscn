@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://b4cl0qkbux4vm" path="res://world/ui/main_menu.gd" id="1_t0mtm"]
 [ext_resource type="Texture2D" uid="uid://bn5im782finb4" path="res://assets/world/backgrounds/mountains_1.png" id="3_6l3k6"]
 [ext_resource type="PackedScene" uid="uid://cwnal0syqi5la" path="res://world/environtments/clouds.tscn" id="4_7bqph"]
+[ext_resource type="PackedScene" uid="uid://bx7w74n5o133g" path="res://entities/player.tscn" id="5_7furv"]
 [ext_resource type="Texture2D" uid="uid://xjkkp36eeu1f" path="res://assets/world/flat_grass.png" id="5_8mrra"]
-[ext_resource type="Texture2D" uid="uid://comjbfxkyfujq" path="res://assets/entities/cat/orange/cat_idle.png" id="5_idt78"]
 [ext_resource type="FontFile" uid="uid://bkudkt78p4hti" path="res://assets/fonts/PixelifySans.ttf" id="5_pj55w"]
 [ext_resource type="Theme" uid="uid://rv41otw1bp2" path="res://global/resources/global_themes.tres" id="6_7u31g"]
 [ext_resource type="Texture2D" uid="uid://c804maqfoxx4i" path="res://assets/ui/icon_play.png" id="9_b3l6b"]
@@ -13,78 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://hjcs6lp2sshk" path="res://assets/ui/icon_trophy.png" id="11_rop7k"]
 [ext_resource type="Texture2D" uid="uid://ynbjrqxqphmk" path="res://assets/ui/icon_profile.png" id="12_rop7k"]
 [ext_resource type="PackedScene" uid="uid://bh17bvvl36l4l" path="res://global/ui/leaderboard/daily_high_score_panel.tscn" id="13_colki"]
-[ext_resource type="Script" uid="uid://cra55agg57lst" path="res://global/ui/leaderboard/daily_high_score_panel.gd" id="14_ucv75"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_b3l6b"]
-atlas = ExtResource("5_idt78")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x4to2"]
-atlas = ExtResource("5_idt78")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ah2ok"]
-atlas = ExtResource("5_idt78")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rop7k"]
-atlas = ExtResource("5_idt78")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7furv"]
-atlas = ExtResource("5_idt78")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_colki"]
-atlas = ExtResource("5_idt78")
-region = Rect2(160, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ucv75"]
-atlas = ExtResource("5_idt78")
-region = Rect2(192, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yehvm"]
-atlas = ExtResource("5_idt78")
-region = Rect2(224, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1k2em"]
-atlas = ExtResource("5_idt78")
-region = Rect2(256, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_2nuv2"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_b3l6b")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x4to2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ah2ok")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rop7k")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7furv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_colki")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ucv75")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yehvm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1k2em")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 9.0
-}]
 
 [sub_resource type="LabelSettings" id="LabelSettings_uljmx"]
 font = ExtResource("5_pj55w")
@@ -140,7 +68,7 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 0
 shadow_offset = Vector2(0, 4.785)
 
-[node name="MainMenu" type="Node2D" unique_id=1009116194]
+[node name="playe" type="Node2D" unique_id=1009116194]
 script = ExtResource("1_t0mtm")
 
 [node name="Decorator" type="CanvasLayer" parent="." unique_id=1222522550]
@@ -150,6 +78,17 @@ follow_viewport_enabled = true
 [node name="Parallax2D" parent="Decorator" unique_id=430819200 instance=ExtResource("1_lbao6")]
 scale = Vector2(1.3877581, 1.3877581)
 scroll_offset = Vector2(-114, -138)
+
+[node name="Mountain" type="Parallax2D" parent="Decorator" unique_id=234520807]
+
+[node name="Sprite2D" type="Sprite2D" parent="Decorator/Mountain" unique_id=563006316]
+modulate = Color(0.9791667, 0.9791667, 0.9791667, 1)
+texture_repeat = 3
+position = Vector2(889.1622, 212)
+scale = Vector2(5.202406, 4.294922)
+texture = ExtResource("3_6l3k6")
+region_enabled = true
+region_rect = Rect2(0, 0, 364, 64)
 
 [node name="Clouds" parent="Decorator" unique_id=589601180 instance=ExtResource("4_7bqph")]
 position = Vector2(95.727264, 122.545456)
@@ -169,34 +108,24 @@ position = Vector2(459.72726, 60.545452)
 [node name="Clouds6" parent="Decorator" unique_id=484584619 instance=ExtResource("4_7bqph")]
 position = Vector2(555.7273, 158.54546)
 
-[node name="Sprite2D" type="Sprite2D" parent="Decorator" unique_id=563006316]
-modulate = Color(0.9791667, 0.9791667, 0.9791667, 1)
-texture_repeat = 3
-position = Vector2(889.1622, 212)
-scale = Vector2(5.202406, 4.294922)
-texture = ExtResource("3_6l3k6")
-region_enabled = true
-region_rect = Rect2(0, 0, 364, 64)
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Decorator" unique_id=749909128]
-position = Vector2(455.99997, 270)
-scale = Vector2(3.8437495, 3.8437495)
-sprite_frames = SubResource("SpriteFrames_2nuv2")
-autoplay = "default"
-frame_progress = 0.62064886
+[node name="Player" parent="Decorator" unique_id=1852652251 instance=ExtResource("5_7furv")]
+position = Vector2(452, 273)
+scale = Vector2(4, 4)
+is_display = true
 
 [node name="Sprite2D2" type="Sprite2D" parent="Decorator" unique_id=1806499020]
+z_index = 3
 texture_repeat = 2
-position = Vector2(861.74994, 422)
+position = Vector2(864, 427.99997)
 scale = Vector2(5.1158857, 3.0234382)
 texture = ExtResource("5_8mrra")
 region_enabled = true
 region_rect = Rect2(0, 0, 384, 64)
 
 [node name="GUI" type="CanvasLayer" parent="." unique_id=337771084]
+visible = false
 
 [node name="MainMenu" type="VBoxContainer" parent="GUI" unique_id=1731653736]
-visible = false
 offset_left = -320.0
 offset_top = 14.0
 offset_bottom = 346.0
@@ -263,7 +192,6 @@ icon_alignment = 1
 expand_icon = true
 
 [node name="Profile" type="VBoxContainer" parent="GUI" unique_id=664103649]
-visible = false
 offset_left = -320.0
 offset_top = 14.0
 offset_bottom = 344.0
@@ -354,7 +282,6 @@ theme_override_font_sizes/font_size = 16
 text = "Logout"
 
 [node name="Login" type="VBoxContainer" parent="GUI" unique_id=1548074638]
-visible = false
 offset_left = -320.0
 offset_top = 14.0
 offset_bottom = 360.0
@@ -461,7 +388,87 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="DailyHighScorePanel" parent="GUI" unique_id=380965563 instance=ExtResource("13_colki")]
-script = ExtResource("14_ucv75")
+offset_left = -268.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 136.0
+
+[node name="CustomizeBtn" type="Button" parent="GUI" unique_id=140900689]
+anchors_preset = -1
+anchor_left = 0.609375
+anchor_top = 0.5388889
+anchor_right = 0.86875
+anchor_bottom = 0.69722223
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("6_7u31g")
+theme_override_colors/font_pressed_color = Color(0.5903615, 0.5903615, 0.5903615, 1)
+theme_override_font_sizes/font_size = 25
+text = "Customize >"
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="CustomizeGUI" type="CanvasLayer" parent="." unique_id=1354748448]
+
+[node name="CustomizeBtn" type="Button" parent="CustomizeGUI" unique_id=1618195828]
+offset_right = 97.0
+offset_bottom = 57.0
+theme = ExtResource("6_7u31g")
+theme_override_colors/font_pressed_color = Color(0.5903615, 0.5903615, 0.5903615, 1)
+theme_override_font_sizes/font_size = 25
+text = "< Back"
+flat = true
+
+[node name="TabContainer" type="TabContainer" parent="CustomizeGUI" unique_id=767364306]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -292.0
+offset_top = 8.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("6_7u31g")
+current_tab = 0
+
+[node name="Hat" type="TabBar" parent="CustomizeGUI/TabContainer" unique_id=1399062328]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="GridContainer" type="GridContainer" parent="CustomizeGUI/TabContainer/Hat" unique_id=1766728696]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Particles" type="TabBar" parent="CustomizeGUI/TabContainer" unique_id=162939090]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Label" type="Label" parent="CustomizeGUI/TabContainer/Particles" unique_id=1214744925]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -10.0
+offset_right = 20.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Coming soon!"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2130308747]
+position = Vector2(320, 180)
+position_smoothing_enabled = true
 
 [connection signal="pressed" from="GUI/MainMenu/MarginContainer/VBoxContainer/PlayBtn" to="." method="_on_play_btn_pressed"]
 [connection signal="pressed" from="GUI/MainMenu/MarginContainer/VBoxContainer/ProfileBtn" to="." method="_on_profile_btn_pressed"]
@@ -471,3 +478,5 @@ script = ExtResource("14_ucv75")
 [connection signal="pressed" from="GUI/Login/MarginContainer/VBoxContainer/HBoxContainer/RegisterBtn" to="." method="_on_register_btn_pressed"]
 [connection signal="toggled" from="GUI/Login/MarginContainer/VBoxContainer/HBoxContainer/RegisterBtn" to="." method="_on_register_btn_toggled"]
 [connection signal="pressed" from="GUI/Login/MarginContainer/VBoxContainer/ForgotPassBtn" to="." method="_on_forgot_pass_btn_pressed"]
+[connection signal="pressed" from="GUI/CustomizeBtn" to="." method="_on_customize_btn_pressed"]
+[connection signal="pressed" from="CustomizeGUI/CustomizeBtn" to="." method="_on_customize_btn_pressed"]
